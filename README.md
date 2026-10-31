@@ -1,8 +1,9 @@
 # scwbGenePrograms
 
-`scwbGenePrograms` is the explicitly activated scworkbench ABI-v3 operation
-pack for the ten gene-program operations extracted during Core-to-Packs Phase
-3B. Installation is inert. Activate it explicitly:
+`scwbGenePrograms` is an explicitly activated scworkbench ABI4 operation pack.
+This candidate retains the ten gene-program operations extracted during
+Core-to-Packs Phase 3B and adds fixed feature means for cell and non-cell data.
+Installation is inert. Activate it explicitly:
 
 ```r
 library(scworkbench)
