@@ -32,3 +32,53 @@ only core-attested artifact ancestry.
 
 Promoted artifacts remain inspectable without this package. Prospective
 execution and strict replay require the exact compatible pack identity.
+
+### Fixed feature means (ABI4 candidate)
+
+`scwbgeneprograms::fixed_feature_mean` projects a typed matrix to a
+`cell_vector_family`. `fixed_feature_mean_table` projects an `obs_table` of
+feature-by-observation values to non-cell scores. Both compute
+`sum(matched_weight * value) / sum(matched_weight)` with no sampled controls,
+ranking, log transform, expression-dependent feature selection or calibration.
+Signed values are preserved. Use existing `cell_vector_family_qc` for grouped
+cell summaries.
+
+Both require `features`, a named list of fixed, unique feature-ID vectors.
+Keys retain list order. For a singleton JSON array use an explicit singleton list
+(e.g. `features=list(single=list("g1"))`) through the current parameter transport.
+Optional `weights` is a typed `obs_table`; `set_col`,
+`weight_feature_col`, `weight_col` default to `set`, `feature`, `weight`.
+It must cover every declared membership exactly once with strictly positive,
+finite numeric weights; missing and extra rows, duplicates, zeros and negative
+weights reject. Omission means uniform weights. Registry ranks are not weights;
+callers can resolve fixed programme definitions first, then supply this explicit
+parameter/table contract. `missing_features_policy` is `drop` (default) or
+`error`. An empty input or no matched features for any set always rejects.
+Weights normalize over matched features only. The `membership` evidence output
+retains every requested feature, matched status, original and effective weight,
+and scaled denominator (`denominator_scale * denominator_scaled`); missing
+features have effective weight zero. Scaling the denominator before summation
+avoids overflowing a valid positive-weight sum. Nonfinite input or score rejects.
+Duplicate membership policy is always rejection.
+
+The matrix route uses a one-pass typed cell partition (`chunk_size=256` default)
+and retains the effective canonical cell axis, including source selection. It
+materializes one feature-by-chunk block plus its scoring temporary and the full
+programme-by-cell output, not a full expression matrix. The non-cell route uses
+`feature_col`, `observation_col`, `value_col` (defaults `feature`, `observation`,
+`value`) naming distinct columns. Unique feature-observation rows must form a
+complete rectangle. This route materializes its typed input table, a dense
+feature-by-observation matrix and programme-by-observation scores; it is intended
+for bounded contrast tables, not atlas-size expression. Observations and feature
+universes retain first-occurrence order; programmes retain parameter order.
+Outputs have `set`, `observation`, `score` columns and never imply cell identities.
+
+This candidate migrates the owning manifest to existing ABI4 so alignment `none`
+tables can execute with an empty effective cell axis. No graph is needed. The ten
+original operation objects and method sources are unchanged; their qualified
+names and scientific defaults remain. Core compatibility now requires
+`>=0.1.1,<0.2.0`, ABI exactly4. Manifest/pack/distribution and ABI-versioned
+operation-definition identities change, including for the ten old methods. Keep
+the frozen ABI3 distribution for historical execution/replay; this candidate
+makes no old/new execution-identity equivalence promise. Retained output
+inspection remains pack-free.

@@ -9,6 +9,8 @@ register_operation_pack <- function() {
   scworkbench::wb_operation_pack_register(
     system.file("scworkbench", "operation-pack.json", package = "scwbGenePrograms"),
     list(
+      `scwbgeneprograms::fixed_feature_mean` = .run_fixed_feature_mean,
+      `scwbgeneprograms::fixed_feature_mean_table` = .run_fixed_feature_mean_table,
       `scwbgeneprograms::addmodulescore` = .run_addmodulescore,
       `scwbgeneprograms::ucell` = .run_ucell,
       `scwbgeneprograms::cell_vector_family_reduce` = .run_family_reduce,

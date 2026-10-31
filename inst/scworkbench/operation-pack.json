@@ -1,6 +1,6 @@
 {
-  "schema_version": "scworkbench.operation_pack.v3",
-  "pack_abi_version": "3",
+  "schema_version": "scworkbench.operation_pack.v4",
+  "pack_abi_version": "4",
   "identity_scheme": "scworkbench.operation_pack.canonical_json.v1",
   "namespace": "scwbgeneprograms",
   "package": {
@@ -10,12 +10,12 @@
   "backend": "R",
   "compatibility": {
     "scworkbench": {
-      "minimum": "0.1.0",
+      "minimum": "0.1.1",
       "maximum_exclusive": "0.2.0"
     },
     "pack_abi": {
-      "minimum": "3",
-      "maximum": "3"
+      "minimum": "4",
+      "maximum": "4"
     }
   },
   "entry_point": "scwbGenePrograms::register_operation_pack",
@@ -51,7 +51,10 @@
             }
           },
           "pool": {
-            "type": ["array", "null"],
+            "type": [
+              "array",
+              "null"
+            ],
             "uniqueItems": true,
             "items": {
               "type": "string",
@@ -266,7 +269,10 @@
           "parallel_backend": {
             "type": "string",
             "default": "auto",
-            "enum": ["auto", "serial"],
+            "enum": [
+              "auto",
+              "serial"
+            ],
             "minLength": 1
           },
           "chunk_size": {
@@ -278,7 +284,10 @@
           "missing_features_policy": {
             "type": "string",
             "default": "drop",
-            "enum": ["drop", "error"],
+            "enum": [
+              "drop",
+              "error"
+            ],
             "minLength": 1
           }
         },
@@ -524,7 +533,10 @@
         "type": "object",
         "properties": {
           "signal_keys": {
-            "type": ["array", "null"],
+            "type": [
+              "array",
+              "null"
+            ],
             "uniqueItems": true,
             "items": {
               "type": "string",
@@ -538,10 +550,16 @@
             "minLength": 1
           },
           "min_score": {
-            "type": ["number", "null"]
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "min_margin": {
-            "type": ["number", "null"]
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "unknown_label": {
             "type": "string",
@@ -551,7 +569,10 @@
           "ties": {
             "type": "string",
             "default": "unknown",
-            "enum": ["unknown", "first"],
+            "enum": [
+              "unknown",
+              "first"
+            ],
             "minLength": 1
           },
           "tie_tol": {
@@ -858,7 +879,10 @@
         "type": "object",
         "properties": {
           "signal_keys": {
-            "type": ["array", "null"],
+            "type": [
+              "array",
+              "null"
+            ],
             "uniqueItems": true,
             "items": {
               "type": "string",
@@ -868,7 +892,11 @@
           "method": {
             "type": "string",
             "default": "percentile",
-            "enum": ["percentile", "zscore", "robust_zscore"],
+            "enum": [
+              "percentile",
+              "zscore",
+              "robust_zscore"
+            ],
             "minLength": 1
           },
           "center": {
@@ -882,7 +910,13 @@
           "ties_method": {
             "type": "string",
             "default": "average",
-            "enum": ["average", "first", "random", "max", "min"],
+            "enum": [
+              "average",
+              "first",
+              "random",
+              "max",
+              "min"
+            ],
             "minLength": 1
           },
           "na_rm": {
@@ -1067,7 +1101,10 @@
         "type": "object",
         "properties": {
           "signal_keys": {
-            "type": ["array", "null"],
+            "type": [
+              "array",
+              "null"
+            ],
             "uniqueItems": true,
             "items": {
               "type": "string",
@@ -1075,13 +1112,19 @@
             }
           },
           "correlation_methods": {
-            "type": ["array", "null"],
+            "type": [
+              "array",
+              "null"
+            ],
             "uniqueItems": true,
             "items": {
               "type": "string",
               "minLength": 1
             },
-            "default": ["pearson", "spearman"]
+            "default": [
+              "pearson",
+              "spearman"
+            ]
           },
           "tie_tol": {
             "type": "number",
@@ -1273,7 +1316,10 @@
         "type": "object",
         "properties": {
           "signal_keys": {
-            "type": ["array", "null"],
+            "type": [
+              "array",
+              "null"
+            ],
             "uniqueItems": true,
             "items": {
               "type": "string",
@@ -1281,7 +1327,10 @@
             }
           },
           "dims": {
-            "type": ["array", "null"],
+            "type": [
+              "array",
+              "null"
+            ],
             "uniqueItems": true,
             "items": {
               "type": "integer",
@@ -1319,17 +1368,30 @@
           "na_policy": {
             "type": "string",
             "default": "ignore",
-            "enum": ["ignore", "zero", "propagate"],
+            "enum": [
+              "ignore",
+              "zero",
+              "propagate"
+            ],
             "minLength": 1
           },
           "source_signal_artifact_id": {
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "source_run_id": {
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "source_snapshot_id": {
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "additionalProperties": false
@@ -1572,7 +1634,10 @@
         "type": "object",
         "properties": {
           "signal_keys": {
-            "type": ["array", "null"],
+            "type": [
+              "array",
+              "null"
+            ],
             "uniqueItems": true,
             "items": {
               "type": "string",
@@ -1588,17 +1653,29 @@
           "tie_method": {
             "type": "string",
             "default": "first",
-            "enum": ["first", "last"],
+            "enum": [
+              "first",
+              "last"
+            ],
             "minLength": 1
           },
           "source_score_artifact_id": {
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "source_run_id": {
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "source_snapshot_id": {
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "additionalProperties": false
@@ -1738,7 +1815,10 @@
         "type": "object",
         "properties": {
           "source_winner_artifact_id": {
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "cell_set_prefix": {
             "type": "string",
@@ -1761,7 +1841,10 @@
             "minLength": 1
           },
           "created_by": {
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "replace": {
             "type": "boolean",
@@ -1907,10 +1990,16 @@
         "type": "object",
         "properties": {
           "namespace": {
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "namespaces": {
-            "type": ["array", "null"],
+            "type": [
+              "array",
+              "null"
+            ],
             "uniqueItems": true,
             "items": {
               "type": "string",
@@ -1918,7 +2007,10 @@
             }
           },
           "feature_sets": {
-            "type": ["array", "null"],
+            "type": [
+              "array",
+              "null"
+            ],
             "uniqueItems": true,
             "items": {
               "type": "string",
@@ -1931,7 +2023,10 @@
             "minimum": 0
           },
           "max_set_size": {
-            "type": ["number", "null"],
+            "type": [
+              "number",
+              "null"
+            ],
             "minimum": 1
           },
           "min_detected_fraction": {
@@ -2348,6 +2443,497 @@
           {
             "name": "pathways",
             "description": "Pathway enrichment statistics for one namespace."
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixed_feature_mean",
+      "qualified_name": "scwbgeneprograms::fixed_feature_mean",
+      "title": "Fixed feature mean",
+      "description": "Fixed positive weighted means with matched-weight normalization, no sampled controls or learned calibration.",
+      "runner": ".run_fixed_feature_mean",
+      "inputs": [
+        {
+          "name": "matrix",
+          "kind": "matrix",
+          "required": true,
+          "alignment": "cell_and_feature_ordered"
+        },
+        {
+          "name": "weights",
+          "kind": "obs_table",
+          "required": false,
+          "alignment": "none"
+        }
+      ],
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "features": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "default": "Fixed"
+          },
+          "missing_features_policy": {
+            "type": "string",
+            "enum": [
+              "drop",
+              "error"
+            ],
+            "default": "drop"
+          },
+          "set_col": {
+            "type": "string",
+            "minLength": 1,
+            "default": "set"
+          },
+          "weight_feature_col": {
+            "type": "string",
+            "minLength": 1,
+            "default": "feature"
+          },
+          "weight_col": {
+            "type": "string",
+            "minLength": 1,
+            "default": "weight"
+          },
+          "chunk_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "default": 256
+          }
+        },
+        "required": [
+          "features"
+        ],
+        "additionalProperties": false
+      },
+      "dimension_policies": [
+        {
+          "output": "scores",
+          "policy": "authenticated_output_axes_v1",
+          "shape": "cell_key_cartesian",
+          "cell_axis": {
+            "source": "effective_cells_v1",
+            "input": "matrix"
+          },
+          "key_axis": {
+            "source": "resolved_parameter_feature_groups_v1",
+            "groups_parameter": "features",
+            "matrix_input": "matrix",
+            "name_prefix_parameter": "name",
+            "matching": "exact_feature_id_v1",
+            "normalization": "ordered_unique_features_v1",
+            "generated_names": "legacy_module_group_names_v1",
+            "missing_feature_policy": {
+              "source": "parameter_v1",
+              "parameter": "missing_features_policy"
+            },
+            "empty_group_policy": "error",
+            "zero_key_policy": "error"
+          },
+          "row_order": "key_major_then_cell_v1",
+          "missing_values": "forbidden"
+        },
+        {
+          "output": "membership",
+          "policy": "data_dependent_table_v1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scores",
+          "category": "terminal_artifact",
+          "kind": "cell_vector_family",
+          "storage_profile": "terminal_primitive_v1",
+          "allocated_id_key": "scores_id",
+          "required": true,
+          "promotion_group": "fixed_mean",
+          "value_kind": "continuous"
+        },
+        {
+          "name": "membership",
+          "category": "terminal_artifact",
+          "kind": "obs_table",
+          "storage_profile": "terminal_primitive_v1",
+          "allocated_id_key": "membership_id",
+          "required": true,
+          "promotion_group": "fixed_mean",
+          "table_type": "fixed_feature_mean_membership"
+        }
+      ],
+      "dependencies": [
+        {
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.1,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
+        }
+      ],
+      "promotion_closure": {
+        "scores": [
+          "membership",
+          "scores"
+        ],
+        "membership": [
+          "membership",
+          "scores"
+        ]
+      },
+      "replay_equivalence": {
+        "scores": "exact_canonical_value",
+        "membership": "exact_canonical_value"
+      },
+      "retained_parameters": [
+        {
+          "name": "fixed_definitions",
+          "source": "parameter_value",
+          "parameter": "features"
+        },
+        {
+          "name": "missing_features_policy",
+          "source": "parameter_value",
+          "parameter": "missing_features_policy"
+        }
+      ],
+      "public_interface": {
+        "intent": [
+          "feature_set",
+          "score"
+        ],
+        "inputs": [
+          {
+            "name": "matrix",
+            "label": "matrix",
+            "help": "Typed matrix input."
+          },
+          {
+            "name": "weights",
+            "label": "weights",
+            "help": "Typed obs_table input."
+          }
+        ],
+        "parameters": [
+          {
+            "name": "features",
+            "type": "list",
+            "help": "Fixed scoring parameter features."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "help": "Fixed scoring parameter name."
+          },
+          {
+            "name": "missing_features_policy",
+            "type": "choice",
+            "help": "Fixed scoring parameter missing_features_policy."
+          },
+          {
+            "name": "set_col",
+            "type": "string",
+            "help": "Fixed scoring parameter set_col."
+          },
+          {
+            "name": "weight_feature_col",
+            "type": "string",
+            "help": "Fixed scoring parameter weight_feature_col."
+          },
+          {
+            "name": "weight_col",
+            "type": "string",
+            "help": "Fixed scoring parameter weight_col."
+          },
+          {
+            "name": "chunk_size",
+            "type": "int",
+            "help": "Fixed scoring parameter chunk_size."
+          }
+        ],
+        "outputs": [
+          {
+            "name": "scores",
+            "description": "Fixed weighted mean scores."
+          },
+          {
+            "name": "membership",
+            "description": "Matched/missing membership and raw/effective weights."
+          }
+        ]
+      },
+      "typed_slice_reads": [
+        {
+          "name": "matrix_chunks",
+          "input": "matrix",
+          "reader": "read_typed_slices",
+          "kind": "matrix",
+          "supported_axes": [
+            "cells"
+          ],
+          "chunk_axis": "cells",
+          "chunk_size_parameter": "chunk_size",
+          "call_discipline": "ordered_partition_exactly_once",
+          "empty_selection_policy": "reject",
+          "duplicate_policy": "reject",
+          "selection": {
+            "cells": {
+              "policy": "effective_input_axis_v1"
+            },
+            "features": {
+              "policy": "effective_input_axis_v1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fixed_feature_mean_table",
+      "qualified_name": "scwbgeneprograms::fixed_feature_mean_table",
+      "title": "Fixed feature mean for non-cell contrasts",
+      "description": "Fixed positive weighted means with matched-weight normalization, no sampled controls or learned calibration.",
+      "runner": ".run_fixed_feature_mean_table",
+      "inputs": [
+        {
+          "name": "contrasts",
+          "kind": "obs_table",
+          "required": true,
+          "alignment": "none"
+        },
+        {
+          "name": "weights",
+          "kind": "obs_table",
+          "required": false,
+          "alignment": "none"
+        }
+      ],
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "features": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "default": "Fixed"
+          },
+          "missing_features_policy": {
+            "type": "string",
+            "enum": [
+              "drop",
+              "error"
+            ],
+            "default": "drop"
+          },
+          "set_col": {
+            "type": "string",
+            "minLength": 1,
+            "default": "set"
+          },
+          "weight_feature_col": {
+            "type": "string",
+            "minLength": 1,
+            "default": "feature"
+          },
+          "weight_col": {
+            "type": "string",
+            "minLength": 1,
+            "default": "weight"
+          },
+          "feature_col": {
+            "type": "string",
+            "minLength": 1,
+            "default": "feature"
+          },
+          "observation_col": {
+            "type": "string",
+            "minLength": 1,
+            "default": "observation"
+          },
+          "value_col": {
+            "type": "string",
+            "minLength": 1,
+            "default": "value"
+          }
+        },
+        "required": [
+          "features"
+        ],
+        "additionalProperties": false
+      },
+      "dimension_policies": [
+        {
+          "output": "scores",
+          "policy": "data_dependent_table_v1"
+        },
+        {
+          "output": "membership",
+          "policy": "data_dependent_table_v1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scores",
+          "category": "terminal_artifact",
+          "kind": "obs_table",
+          "storage_profile": "terminal_primitive_v1",
+          "allocated_id_key": "scores_id",
+          "required": true,
+          "promotion_group": "fixed_mean",
+          "table_type": "fixed_feature_mean_scores"
+        },
+        {
+          "name": "membership",
+          "category": "terminal_artifact",
+          "kind": "obs_table",
+          "storage_profile": "terminal_primitive_v1",
+          "allocated_id_key": "membership_id",
+          "required": true,
+          "promotion_group": "fixed_mean",
+          "table_type": "fixed_feature_mean_membership"
+        }
+      ],
+      "dependencies": [
+        {
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.1,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
+        }
+      ],
+      "promotion_closure": {
+        "scores": [
+          "membership",
+          "scores"
+        ],
+        "membership": [
+          "membership",
+          "scores"
+        ]
+      },
+      "replay_equivalence": {
+        "scores": "exact_canonical_value",
+        "membership": "exact_canonical_value"
+      },
+      "retained_parameters": [
+        {
+          "name": "fixed_definitions",
+          "source": "parameter_value",
+          "parameter": "features"
+        },
+        {
+          "name": "missing_features_policy",
+          "source": "parameter_value",
+          "parameter": "missing_features_policy"
+        }
+      ],
+      "public_interface": {
+        "intent": [
+          "feature_set",
+          "score"
+        ],
+        "inputs": [
+          {
+            "name": "contrasts",
+            "label": "contrasts",
+            "help": "Typed obs_table input."
+          },
+          {
+            "name": "weights",
+            "label": "weights",
+            "help": "Typed obs_table input."
+          }
+        ],
+        "parameters": [
+          {
+            "name": "features",
+            "type": "list",
+            "help": "Fixed scoring parameter features."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "help": "Fixed scoring parameter name."
+          },
+          {
+            "name": "missing_features_policy",
+            "type": "choice",
+            "help": "Fixed scoring parameter missing_features_policy."
+          },
+          {
+            "name": "set_col",
+            "type": "string",
+            "help": "Fixed scoring parameter set_col."
+          },
+          {
+            "name": "weight_feature_col",
+            "type": "string",
+            "help": "Fixed scoring parameter weight_feature_col."
+          },
+          {
+            "name": "weight_col",
+            "type": "string",
+            "help": "Fixed scoring parameter weight_col."
+          },
+          {
+            "name": "feature_col",
+            "type": "string",
+            "help": "Fixed scoring parameter feature_col."
+          },
+          {
+            "name": "observation_col",
+            "type": "string",
+            "help": "Fixed scoring parameter observation_col."
+          },
+          {
+            "name": "value_col",
+            "type": "string",
+            "help": "Fixed scoring parameter value_col."
+          }
+        ],
+        "outputs": [
+          {
+            "name": "scores",
+            "description": "Fixed weighted mean scores."
+          },
+          {
+            "name": "membership",
+            "description": "Matched/missing membership and raw/effective weights."
           }
         ]
       }
