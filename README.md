@@ -1,6 +1,6 @@
 # scwbGenePrograms
 
-`scwbGenePrograms` is an explicitly activated scworkbench ABI4 operation pack.
+`scwbGenePrograms` is an explicitly activated scworkbench current operation pack.
 This candidate retains the ten gene-program operations extracted during
 Core-to-Packs Phase 3B and adds fixed feature means for cell and non-cell data.
 Installation is inert. Activate it explicitly:
@@ -29,12 +29,12 @@ UCell reads authenticated bounded cell slices while the pack owns partitioning,
 scoring, merge, and its final summary. Feature-set methods consume an
 authenticated registry snapshot. Winner-derived cell sets are submitted as
 one family request and applied atomically by core. Graph smoothing consumes
-only core-attested artifact ancestry.
+logical registered spaces and, for retained artifact inputs, a conditional core-owned ancestry reader.
 
 Promoted artifacts remain inspectable without this package. Prospective
 execution and strict replay require the exact compatible pack identity.
 
-### Fixed feature means (ABI4 candidate)
+### Fixed feature means
 
 `scwbgeneprograms::fixed_feature_mean` projects a typed matrix to a
 `cell_vector_family`. `fixed_feature_mean_table` projects an `obs_table` of
@@ -83,3 +83,7 @@ operation-definition identities change, including for the ten old methods. Keep
 the frozen ABI3 distribution for historical execution/replay; this candidate
 makes no old/new execution-identity equivalence promise. Retained output
 inspection remains pack-free.
+
+The current declaration is the authored source of scientific parameters and primitive roles. All twelve methods retain their original schemas and calculations. Optional weight/grouping inputs remain optional; runtime family keys and sparse input membership are explicit. Reduction retains all seven terminals. Registry and cell-set admission use the existing core owners and minimal invocation facts.
+
+The historical ABI manifest generator and transport/receipt equivalence tools are retired from this source distribution. Their original code and evidence remain in Git and the migration evidence archive. Current contract tests execute public sessions; fixed-mean tests include asymmetric hand oracles, retained/fresh consumers and input guards. Numerical callback comparison evidence covers all twelve original methods in the unchanged CPU R4.5.2 image.

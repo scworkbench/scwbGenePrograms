@@ -40,6 +40,7 @@ geneprogram_fixture <- function() {
   space <- structure(list(kind = "space", space_id = "fixture_space", values = coords,
     dimensions = as.integer(dim(coords)), cell_id = cells,
     storage_profile = "space_dense_v1"), class = "wb_primitive")
+  wb_add_space(bundle, "fixture_space", coords)
   feature_table <- wb_prim_feature_table(data.frame(feature_id = features[1:5],
     p_val_adj = rep(.01, 5L), avg_log1p_fc = rep(1, 5L)), "de_wilcox")
   list(bundle = bundle, cells = cells, features = features, values = values,
@@ -48,12 +49,17 @@ geneprogram_fixture <- function() {
 }
 
 geneprogram_execute <- function(fixture, name, inputs, params = list()) {
-  transport <- getFromNamespace(".wb_operation_pack_params_transport", "scworkbench")
-  getFromNamespace(".wb_operation_pack_v2_execute", "scworkbench")(
-    fixture$bundle, paste0("scwbgeneprograms::", name), inputs,
-    transport(params))
+  for(key in names(inputs)) {
+    if(identical(inputs[[key]]$kind, "matrix")) inputs[[key]] <- inputs[[key]]$matrix_id
+    else if(identical(inputs[[key]]$kind, "space")) inputs[[key]] <- inputs[[key]]$space_id
+  }
+  r <- wb_session_run_op(wb_session_new(), fixture$bundle, paste0("scwbgeneprograms::", name), inputs=c(inputs,params,list(min_cells=1L)))
+  path <- getFromNamespace(".wb_pack_call_path", "scworkbench")(r$session$staging_bundle,r$run$run_id)
+  ledger <- jsonlite::read_json(file.path(path,"invocation.json"))
+  result <- list(outputs=r$run$outputs, run=r$run, ledger=ledger)
+  invisible(wb_session_discard(r$session))
+  result
 }
 
-geneprogram_output <- function(result, name) {
-  readRDS(file.path(result$path, "outputs", name, "payload.rds"))
-}
+geneprogram_output <- function(result, name) result$outputs[[name]]
+

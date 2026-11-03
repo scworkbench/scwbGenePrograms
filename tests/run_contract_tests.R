@@ -7,10 +7,10 @@ test_dir <- if (file.exists(file.path(root, "tests", "helper_geneprogram_fixture
 source(file.path(test_dir, "helper_geneprogram_fixture.R"), local = .GlobalEnv)
 files <- sort(list.files(test_dir, pattern = "^test_.*\\.R$", full.names = TRUE))
 for (file in files) source(file, local = .GlobalEnv)
-tests <- sort(ls(.GlobalEnv, pattern = "^test_geneprogram_"))
+tests <- sort(ls(.GlobalEnv, pattern = "^test_(geneprogram_|fixed_feature_mean)"))
 passed <- failed <- skipped <- 0L
 for (name in tests) {
-  value <- tryCatch(get(name, .GlobalEnv)(), error = identity)
+  value <- tryCatch({ fn <- get(name, .GlobalEnv); if ("root" %in% names(formals(fn))) fn(tempfile("fixed-mean-contract-")) else fn() }, error = identity)
   if (inherits(value, "error")) {
     failed <- failed + 1L; cat("FAIL", name, conditionMessage(value), "\n")
   } else if (!is.null(attr(value, "skip"))) {

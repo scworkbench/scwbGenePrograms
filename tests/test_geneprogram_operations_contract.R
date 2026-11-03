@@ -30,9 +30,8 @@ test_geneprogram_ucell_typed_slice_contract <- function() {
   b <- geneprogram_output(several, "signature_scores")
   stopifnot(identical(a$key, b$key), identical(a$cell_id, b$cell_id),
     isTRUE(all.equal(a$value, b$value, tolerance = 1e-12)))
-  usage <- if (is.null(several$receipt$typed_slice_usage))
-    several$receipt$typed_slice_reads else several$receipt$typed_slice_usage
-  stopifnot(length(usage) == 1L)
+  usage <- several$ledger$reads
+  stopifnot(length(usage) == 1L, usage[[1L]]$call_count == 3L, usage[[1L]]$completion == "complete")
   TRUE
 }
 
@@ -105,7 +104,7 @@ test_geneprogram_winner_cell_sets_contract <- function() {
       source = "cell_vector_winners", created_by = NULL, replace = TRUE))
   manifest <- geneprogram_output(result, "manifest")
   stopifnot(identical(manifest$table$cell_set, c("set:winner_A", "set:winner_B")),
-    length(result$receipt$registry_requests) == 1L)
+    length(result$run$operation_pack_registry_requests) == 1L)
   TRUE
 }
 
@@ -152,34 +151,12 @@ test_geneprogram_pathway_enrich_contract <- function() {
   TRUE
 }
 
-test_geneprogram_retained_parameter_declarations_contract <- function() {
-  path <- system.file("scworkbench", "operation-pack.json",
-    package = "scwbGenePrograms")
-  manifest <- jsonlite::read_json(path, simplifyVector = FALSE)
-  operations <- stats::setNames(manifest$operations,
-    vapply(manifest$operations, `[[`, "", "name"))
-  expected <- list(
-    addmodulescore = c("module_definitions"),
-    ucell = c("signature_definitions", "matrix_id", "n_cells"),
-    cell_vector_family_reduce = c("effective_signal_keys", "n_cells"),
-    cell_vector_family_calibrate = c("effective_signal_keys", "n_keys",
-      "n_cells_per_key"),
-    cell_vector_family_qc = c("effective_signal_keys", "n_keys", "n_cells",
-      "has_grouping", "grouping_levels"),
-    cell_vector_family_graph_smooth = c("effective_signal_keys", "n_keys",
-      "n_cells", "source_space_id", "smoothing_method"),
-    cell_vector_winners = c("effective_signal_keys", "n_cells",
-      "winner_method", "confidence_method"),
-    winner_cell_sets = c("n_cell_sets"),
-    feature_set_overlap_qc = c("matrix_id", "effective_namespaces",
-      "operation_marker", "effective_max_set_size"),
-    pathway_enrich = c("matrix_id", "n_query", "n_universe", "n_pathways"))
-  for (name in names(expected)) {
-    retained <- operations[[name]]$retained_parameters
-    if (is.null(retained)) retained <- list()
-    observed <- vapply(retained, `[[`, "", "name")
-    stopifnot(identical(observed, expected[[name]]))
-  }
+test_geneprogram_current_scientific_declarations_contract <- function() {
+  manifest <- jsonlite::read_json(system.file("scworkbench","operation-pack.json",package="scwbGenePrograms"))
+  stopifnot(manifest$schema_version == "scworkbench.operation_pack.current",length(manifest$operations)==12L)
+  for(op in manifest$operations)stopifnot(is.null(op$retained_parameters),is.null(op$dimension_policies),is.null(op$typed_slice_reads),length(op$params_schema$properties)>0L)
+  reduction <- Filter(function(op)op$name=="cell_vector_family_reduce",manifest$operations)[[1L]]
+  stopifnot(length(reduction$outputs)==7L)
   TRUE
 }
 
