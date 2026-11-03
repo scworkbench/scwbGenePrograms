@@ -124,6 +124,8 @@ test_geneprogram_winner_cell_sets_empty_family_contract <- function() {
   stopifnot(all(promotion$promoted$status == "ok"),
     !any(startsWith(as.character(wb_cell_sets(f$bundle)), "set:winner_")))
   run$session <- wb_session_discard(run$session)
+  root <- f$bundle$dir; wb_close_bundle(f$bundle); f$bundle <- wb_open_bundle(root)
+  stopifnot(nrow(wb_operation_pack_registry_receipts(f$bundle)) == 1L)
   TRUE
 }
 
@@ -242,6 +244,8 @@ test_geneprogram_winner_family_atomicity_and_interruption_contract <- function()
     identical(wb_cells(f$bundle, "set:winner_B"), f$cells[5:8]),
     all(retry_promotion$promoted$status == "ok"))
   retry$session <- wb_session_discard(retry$session)
+  root <- f$bundle$dir; wb_close_bundle(f$bundle); f$bundle <- wb_open_bundle(root)
+  stopifnot(nrow(wb_operation_pack_registry_receipts(f$bundle)) == 1L)
 
   collision <- geneprogram_fixture()
   on.exit(wb_close_bundle(collision$bundle), add = TRUE)
