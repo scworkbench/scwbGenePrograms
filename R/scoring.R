@@ -79,7 +79,7 @@
 
 .run_ucell <- function(readers, writers, params, context) {
   .gp_require("Matrix", "UCell signature scoring")
-  capability <- context$typed_slice_reads$matrix_chunks
+  capability <- context$inputs$matrix
   .gp_assert(is.list(capability), "UCell requires its declared typed-slice grant.")
   cells <- as.character(capability$cells)
   universe <- as.character(capability$features)

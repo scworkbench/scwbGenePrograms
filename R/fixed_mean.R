@@ -76,7 +76,7 @@
     normalization='sum_matched_weights',formula='sum(weight * value) / sum(matched_weight)'))
 
 .run_fixed_feature_mean <- function(readers,writers,params,context) {
-  grant <- context$typed_slice_reads$matrix_chunks
+  grant <- context$inputs$matrix
   .gp_assert(is.list(grant), 'Fixed mean requires its typed matrix grant.')
   cells <- as.character(grant$cells); universe <- as.character(grant$features)
   weights <- if ('weights' %in% names(readers)) readers$weights() else NULL

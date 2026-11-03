@@ -1,24 +1,7 @@
 {
-  "schema_version": "scworkbench.operation_pack.v4",
-  "pack_abi_version": "4",
-  "identity_scheme": "scworkbench.operation_pack.canonical_json.v1",
-  "namespace": "scwbgeneprograms",
-  "package": {
-    "name": "scwbGenePrograms",
-    "version": "0.1.0"
-  },
   "backend": "R",
-  "compatibility": {
-    "scworkbench": {
-      "minimum": "0.1.1",
-      "maximum_exclusive": "0.2.0"
-    },
-    "pack_abi": {
-      "minimum": "4",
-      "maximum": "4"
-    }
-  },
   "entry_point": "scwbGenePrograms::register_operation_pack",
+  "namespace": "scwbgeneprograms",
   "operations": [
     {
       "name": "addmodulescore",
@@ -26,12 +9,28 @@
       "title": "Add module score",
       "description": "Seurat-style module scoring using matched control features by expression bin.",
       "runner": ".run_addmodulescore",
-      "inputs": [
+      "dependencies": [
         {
-          "name": "matrix",
-          "kind": "matrix",
-          "required": true,
-          "alignment": "cell_and_feature_ordered"
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.0,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
+        },
+        {
+          "requirement_id": "matrix_runtime",
+          "kind": "r_package",
+          "name": "Matrix",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=1.3.0"
+          },
+          "disposition": "required",
+          "import_probe": "colMeans"
         }
       ],
       "params_schema": {
@@ -88,67 +87,26 @@
           "features"
         ]
       },
-      "dimension_policies": [
+      "inputs": [
         {
-          "output": "module_scores",
-          "policy": "authenticated_output_axes_v1",
-          "shape": "cell_key_cartesian",
-          "cell_axis": {
-            "source": "effective_cells_v1",
-            "input": "matrix"
-          },
-          "key_axis": {
-            "source": "resolved_parameter_feature_groups_v1",
-            "groups_parameter": "features",
-            "matrix_input": "matrix",
-            "name_prefix_parameter": "name",
-            "matching": "exact_feature_id_v1",
-            "normalization": "ordered_unique_features_v1",
-            "generated_names": "legacy_module_group_names_v1",
-            "missing_feature_policy": {
-              "source": "fixed_drop_v1"
-            },
-            "empty_group_policy": "drop",
-            "zero_key_policy": "error"
-          },
-          "row_order": "key_major_then_cell_v1",
-          "missing_values": "forbidden"
+          "name": "matrix",
+          "kind": "matrix",
+          "participation": "selected",
+          "read_mode": "indexed_selection"
         }
       ],
       "outputs": [
         {
           "name": "module_scores",
-          "category": "terminal_artifact",
           "kind": "cell_vector_family",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "module_scores_id",
-          "required": true,
-          "promotion_group": "module_scores",
-          "value_kind": "continuous"
-        }
-      ],
-      "dependencies": [
-        {
-          "requirement_id": "scworkbench_runtime",
-          "kind": "r_package",
-          "name": "scworkbench",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=0.1.0,<0.2.0"
-          },
-          "disposition": "required",
-          "import_probe": "wb_prim_obs_table"
-        },
-        {
-          "requirement_id": "matrix_runtime",
-          "kind": "r_package",
-          "name": "Matrix",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=1.3.0"
-          },
-          "disposition": "required",
-          "import_probe": "colMeans"
+          "value_kind": "continuous",
+          "axis_source": "matrix",
+          "key_axis": {
+            "source": "feature_groups",
+            "parameter": "features",
+            "empty_groups": "drop",
+            "name_parameter": "name"
+          }
         }
       ],
       "promotion_closure": {
@@ -156,16 +114,6 @@
           "module_scores"
         ]
       },
-      "replay_equivalence": {
-        "module_scores": "exact_canonical_value"
-      },
-      "retained_parameters": [
-        {
-          "name": "module_definitions",
-          "source": "parameter_value",
-          "parameter": "features"
-        }
-      ],
       "public_interface": {
         "intent": [
           "expression",
@@ -225,12 +173,50 @@
       "title": "UCell Signature Scoring",
       "description": "Rank-based per-cell signature scoring using pack-owned chunking over canonical typed slices.",
       "runner": ".run_ucell",
-      "inputs": [
+      "dependencies": [
         {
-          "name": "matrix",
-          "kind": "matrix",
-          "required": true,
-          "alignment": "cell_and_feature_ordered"
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.0,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
+        },
+        {
+          "requirement_id": "matrix_runtime",
+          "kind": "r_package",
+          "name": "Matrix",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=1.3.0"
+          },
+          "disposition": "required",
+          "import_probe": "colMeans"
+        },
+        {
+          "requirement_id": "ucell_runtime",
+          "kind": "r_package",
+          "name": "UCell",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=2.0.0"
+          },
+          "disposition": "required",
+          "import_probe": "ScoreSignatures_UCell"
+        },
+        {
+          "requirement_id": "biocparallel_runtime",
+          "kind": "r_package",
+          "name": "BiocParallel",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=1.28.0"
+          },
+          "disposition": "required",
+          "import_probe": "SerialParam"
         }
       ],
       "params_schema": {
@@ -296,104 +282,34 @@
           "features"
         ]
       },
-      "dimension_policies": [
+      "inputs": [
         {
-          "output": "signature_scores",
-          "policy": "authenticated_output_axes_v1",
-          "shape": "cell_key_cartesian",
-          "cell_axis": {
-            "source": "effective_cells_v1",
-            "input": "matrix"
-          },
-          "key_axis": {
-            "source": "resolved_parameter_feature_groups_v1",
-            "groups_parameter": "features",
-            "matrix_input": "matrix",
-            "name_prefix_parameter": "name",
-            "matching": "exact_feature_id_v1",
-            "normalization": "ordered_unique_features_v1",
-            "generated_names": "legacy_module_group_names_v1",
-            "missing_feature_policy": {
-              "source": "parameter_v1",
-              "parameter": "missing_features_policy"
-            },
-            "empty_group_policy": "drop",
-            "zero_key_policy": "error"
-          },
-          "row_order": "key_major_then_cell_v1",
-          "missing_values": "forbidden"
-        },
-        {
-          "output": "signature_summary",
-          "policy": "data_dependent_table_v1"
+          "name": "matrix",
+          "kind": "matrix",
+          "participation": "selected",
+          "read_mode": "ordered_cells",
+          "reader_name": "matrix_chunks",
+          "block_size_parameter": "chunk_size"
         }
       ],
       "outputs": [
         {
           "name": "signature_scores",
-          "category": "terminal_artifact",
           "kind": "cell_vector_family",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "signature_scores_id",
-          "required": true,
-          "promotion_group": "ucell",
-          "value_kind": "continuous"
+          "value_kind": "continuous",
+          "axis_source": "matrix",
+          "key_axis": {
+            "source": "feature_groups",
+            "parameter": "features",
+            "empty_groups": "drop",
+            "name_parameter": "name"
+          }
         },
         {
           "name": "signature_summary",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "signature_summary_id",
-          "required": true,
-          "promotion_group": "ucell",
-          "table_type": "ucell_signature_summary"
-        }
-      ],
-      "dependencies": [
-        {
-          "requirement_id": "scworkbench_runtime",
-          "kind": "r_package",
-          "name": "scworkbench",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=0.1.0,<0.2.0"
-          },
-          "disposition": "required",
-          "import_probe": "wb_prim_obs_table"
-        },
-        {
-          "requirement_id": "matrix_runtime",
-          "kind": "r_package",
-          "name": "Matrix",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=1.3.0"
-          },
-          "disposition": "required",
-          "import_probe": "colMeans"
-        },
-        {
-          "requirement_id": "ucell_runtime",
-          "kind": "r_package",
-          "name": "UCell",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=2.0.0"
-          },
-          "disposition": "required",
-          "import_probe": "ScoreSignatures_UCell"
-        },
-        {
-          "requirement_id": "biocparallel_runtime",
-          "kind": "r_package",
-          "name": "BiocParallel",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=1.28.0"
-          },
-          "disposition": "required",
-          "import_probe": "SerialParam"
+          "table_type": "ucell_signature_summary",
+          "entity_kind": "signature"
         }
       ],
       "promotion_closure": {
@@ -406,53 +322,6 @@
           "signature_summary"
         ]
       },
-      "replay_equivalence": {
-        "signature_scores": "exact_canonical_value",
-        "signature_summary": "exact_canonical_value"
-      },
-      "typed_slice_reads": [
-        {
-          "name": "matrix_chunks",
-          "input": "matrix",
-          "reader": "read_typed_slices",
-          "kind": "matrix",
-          "supported_axes": [
-            "cells"
-          ],
-          "chunk_axis": "cells",
-          "chunk_size_parameter": "chunk_size",
-          "call_discipline": "ordered_partition_exactly_once",
-          "empty_selection_policy": "reject",
-          "duplicate_policy": "reject",
-          "selection": {
-            "cells": {
-              "policy": "effective_input_axis_v1"
-            },
-            "features": {
-              "policy": "effective_input_axis_v1"
-            }
-          }
-        }
-      ],
-      "retained_parameters": [
-        {
-          "name": "signature_definitions",
-          "source": "parameter_value",
-          "parameter": "features"
-        },
-        {
-          "name": "matrix_id",
-          "source": "output_meta",
-          "output": "signature_summary",
-          "field": "matrix_id"
-        },
-        {
-          "name": "n_cells",
-          "source": "output_first_row",
-          "output": "signature_summary",
-          "field": "n_cells"
-        }
-      ],
       "public_interface": {
         "intent": [
           "expression",
@@ -521,12 +390,17 @@
       "title": "Reduce Cell Vector Family",
       "description": "Reduce a keyed signal family to labels and deterministic diagnostics.",
       "runner": ".run_family_reduce",
-      "inputs": [
+      "dependencies": [
         {
-          "name": "signal",
-          "kind": "cell_vector_family",
-          "required": true,
-          "alignment": "cell_ordered"
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.0,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
         }
       ],
       "params_schema": {
@@ -584,154 +458,65 @@
         },
         "additionalProperties": false
       },
-      "dimension_policies": [
+      "inputs": [
         {
-          "output": "label",
-          "policy": "authenticated_output_axes_v1",
-          "shape": "one_per_cell",
-          "cell_axis": {
-            "source": "distinct_input_cells_first_occurrence_v1",
-            "input": "signal"
-          },
-          "row_order": "input_cell_order_v1",
-          "missing_values": "canonical_null_allowed"
-        },
-        {
-          "output": "top_score",
-          "policy": "authenticated_output_axes_v1",
-          "shape": "one_per_cell",
-          "cell_axis": {
-            "source": "distinct_input_cells_first_occurrence_v1",
-            "input": "signal"
-          },
-          "row_order": "input_cell_order_v1",
-          "missing_values": "canonical_null_allowed"
-        },
-        {
-          "output": "runner_up_score",
-          "policy": "authenticated_output_axes_v1",
-          "shape": "one_per_cell",
-          "cell_axis": {
-            "source": "distinct_input_cells_first_occurrence_v1",
-            "input": "signal"
-          },
-          "row_order": "input_cell_order_v1",
-          "missing_values": "canonical_null_allowed"
-        },
-        {
-          "output": "score_margin",
-          "policy": "authenticated_output_axes_v1",
-          "shape": "one_per_cell",
-          "cell_axis": {
-            "source": "distinct_input_cells_first_occurrence_v1",
-            "input": "signal"
-          },
-          "row_order": "input_cell_order_v1",
-          "missing_values": "canonical_null_allowed"
-        },
-        {
-          "output": "abstain_reason",
-          "policy": "authenticated_output_axes_v1",
-          "shape": "one_per_cell",
-          "cell_axis": {
-            "source": "distinct_input_cells_first_occurrence_v1",
-            "input": "signal"
-          },
-          "row_order": "input_cell_order_v1",
-          "missing_values": "canonical_null_allowed"
-        },
-        {
-          "output": "decision_table",
-          "policy": "data_dependent_table_v1"
-        },
-        {
-          "output": "label_summary",
-          "policy": "data_dependent_table_v1"
+          "name": "signal",
+          "kind": "cell_vector_family",
+          "participation": "selected"
         }
       ],
       "outputs": [
         {
           "name": "label",
-          "category": "terminal_artifact",
           "kind": "cell_vector",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "label_id",
-          "required": true,
-          "promotion_group": "label",
-          "value_kind": "categorical"
+          "value_kind": "categorical",
+          "axis_source": "signal",
+          "cell_axis": "distinct_input_cells",
+          "key_selector_parameter": "signal_keys"
         },
         {
           "name": "top_score",
-          "category": "terminal_artifact",
           "kind": "cell_vector",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "top_score_id",
-          "required": true,
-          "promotion_group": "top_score",
-          "value_kind": "continuous"
+          "value_kind": "continuous",
+          "axis_source": "signal",
+          "cell_axis": "distinct_input_cells",
+          "key_selector_parameter": "signal_keys"
         },
         {
           "name": "runner_up_score",
-          "category": "terminal_artifact",
           "kind": "cell_vector",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "runner_up_score_id",
-          "required": true,
-          "promotion_group": "runner_up_score",
-          "value_kind": "continuous"
+          "value_kind": "continuous",
+          "axis_source": "signal",
+          "cell_axis": "distinct_input_cells",
+          "key_selector_parameter": "signal_keys"
         },
         {
           "name": "score_margin",
-          "category": "terminal_artifact",
           "kind": "cell_vector",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "score_margin_id",
-          "required": true,
-          "promotion_group": "score_margin",
-          "value_kind": "continuous"
+          "value_kind": "continuous",
+          "axis_source": "signal",
+          "cell_axis": "distinct_input_cells",
+          "key_selector_parameter": "signal_keys"
         },
         {
           "name": "abstain_reason",
-          "category": "terminal_artifact",
           "kind": "cell_vector",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "abstain_reason_id",
-          "required": true,
-          "promotion_group": "abstain_reason",
-          "value_kind": "categorical"
+          "value_kind": "categorical",
+          "axis_source": "signal",
+          "cell_axis": "distinct_input_cells",
+          "key_selector_parameter": "signal_keys"
         },
         {
           "name": "decision_table",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "decision_table_id",
-          "required": true,
-          "promotion_group": "decision_table",
-          "table_type": "cell_vector_family_reduce_decision_table"
+          "table_type": "cell_vector_family_reduce_decision_table",
+          "entity_kind": "cell"
         },
         {
           "name": "label_summary",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "label_summary_id",
-          "required": true,
-          "promotion_group": "label_summary",
-          "table_type": "cell_vector_family_reduce_summary"
-        }
-      ],
-      "dependencies": [
-        {
-          "requirement_id": "scworkbench_runtime",
-          "kind": "r_package",
-          "name": "scworkbench",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=0.1.0,<0.2.0"
-          },
-          "disposition": "required",
-          "import_probe": "wb_prim_obs_table"
+          "table_type": "cell_vector_family_reduce_summary",
+          "entity_kind": "label"
         }
       ],
       "promotion_closure": {
@@ -757,28 +542,6 @@
           "label_summary"
         ]
       },
-      "replay_equivalence": {
-        "label": "exact_canonical_value",
-        "top_score": "exact_canonical_value",
-        "runner_up_score": "exact_canonical_value",
-        "score_margin": "exact_canonical_value",
-        "abstain_reason": "exact_canonical_value",
-        "decision_table": "exact_canonical_value",
-        "label_summary": "exact_canonical_value"
-      },
-      "retained_parameters": [
-        {
-          "name": "effective_signal_keys",
-          "source": "output_meta",
-          "output": "decision_table",
-          "field": "signal_keys"
-        },
-        {
-          "name": "n_cells",
-          "source": "output_row_count",
-          "output": "decision_table"
-        }
-      ],
       "public_interface": {
         "intent": [
           "label",
@@ -867,12 +630,17 @@
       "title": "Calibrate Cell Vector Family",
       "description": "Calibrate each selected signal key independently.",
       "runner": ".run_family_calibrate",
-      "inputs": [
+      "dependencies": [
         {
-          "name": "signal",
-          "kind": "cell_vector_family",
-          "required": true,
-          "alignment": "cell_ordered"
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.0,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
         }
       ],
       "params_schema": {
@@ -926,65 +694,30 @@
         },
         "additionalProperties": false
       },
-      "dimension_policies": [
+      "inputs": [
         {
-          "output": "calibrated_signal",
-          "policy": "authenticated_output_axes_v1",
-          "shape": "cell_key_cartesian",
-          "cell_axis": {
-            "source": "effective_cells_v1",
-            "input": "signal"
-          },
-          "key_axis": {
-            "source": "input_keys_with_optional_selector_v1",
-            "input": "signal",
-            "selector_parameter": "signal_keys",
-            "no_selector_order": "first_occurrence_v1",
-            "selector_order": "normalized_parameter_order_v1",
-            "unknown_key_policy": "error",
-            "zero_key_policy": "error"
-          },
-          "row_order": "key_major_then_cell_v1",
-          "missing_values": "canonical_null_allowed"
-        },
-        {
-          "output": "calibration_summary",
-          "policy": "data_dependent_table_v1"
+          "name": "signal",
+          "kind": "cell_vector_family",
+          "participation": "selected"
         }
       ],
       "outputs": [
         {
           "name": "calibrated_signal",
-          "category": "terminal_artifact",
           "kind": "cell_vector_family",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "calibrated_signal_id",
-          "required": true,
-          "promotion_group": "calibration",
-          "value_kind": "continuous"
+          "value_kind": "continuous",
+          "axis_source": "signal",
+          "key_axis": {
+            "source": "input_keys",
+            "selector_parameter": "signal_keys"
+          },
+          "key_selector_parameter": "signal_keys"
         },
         {
           "name": "calibration_summary",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "calibration_summary_id",
-          "required": true,
-          "promotion_group": "calibration",
-          "table_type": "cell_vector_family_calibration_summary"
-        }
-      ],
-      "dependencies": [
-        {
-          "requirement_id": "scworkbench_runtime",
-          "kind": "r_package",
-          "name": "scworkbench",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=0.1.0,<0.2.0"
-          },
-          "disposition": "required",
-          "import_probe": "wb_prim_obs_table"
+          "table_type": "cell_vector_family_calibration_summary",
+          "entity_kind": "signal_key"
         }
       ],
       "promotion_closure": {
@@ -997,29 +730,6 @@
           "calibration_summary"
         ]
       },
-      "replay_equivalence": {
-        "calibrated_signal": "exact_canonical_value",
-        "calibration_summary": "exact_canonical_value"
-      },
-      "retained_parameters": [
-        {
-          "name": "effective_signal_keys",
-          "source": "output_meta",
-          "output": "calibration_summary",
-          "field": "signal_keys"
-        },
-        {
-          "name": "n_keys",
-          "source": "output_row_count",
-          "output": "calibration_summary"
-        },
-        {
-          "name": "n_cells_per_key",
-          "source": "output_first_row",
-          "output": "calibration_summary",
-          "field": "n_cells"
-        }
-      ],
       "public_interface": {
         "intent": [
           "signal",
@@ -1083,18 +793,17 @@
       "title": "QC Cell Vector Family",
       "description": "Compute per-key, pairwise, and optional grouped diagnostics.",
       "runner": ".run_family_qc",
-      "inputs": [
+      "dependencies": [
         {
-          "name": "signal",
-          "kind": "cell_vector_family",
-          "required": true,
-          "alignment": "cell_ordered"
-        },
-        {
-          "name": "grouping",
-          "kind": "cell_vector",
-          "required": false,
-          "alignment": "cell_ordered"
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.0,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
         }
       ],
       "params_schema": {
@@ -1135,63 +844,37 @@
         },
         "additionalProperties": false
       },
-      "dimension_policies": [
+      "inputs": [
         {
-          "output": "key_summary",
-          "policy": "data_dependent_table_v1"
+          "name": "signal",
+          "kind": "cell_vector_family",
+          "participation": "selected"
         },
         {
-          "output": "pairwise_summary",
-          "policy": "data_dependent_table_v1"
-        },
-        {
-          "output": "group_summary",
-          "policy": "data_dependent_table_v1"
+          "name": "grouping",
+          "kind": "cell_vector",
+          "participation": "selected",
+          "required": false
         }
       ],
       "outputs": [
         {
           "name": "key_summary",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "key_summary_id",
-          "required": true,
-          "promotion_group": "key_summary",
-          "table_type": "cell_vector_family_qc_key_summary"
+          "table_type": "cell_vector_family_qc_key_summary",
+          "entity_kind": "signal_key"
         },
         {
           "name": "pairwise_summary",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "pairwise_summary_id",
-          "required": true,
-          "promotion_group": "pairwise_summary",
-          "table_type": "cell_vector_family_qc_pairwise_summary"
+          "table_type": "cell_vector_family_qc_pairwise_summary",
+          "entity_kind": "signal_key_pair"
         },
         {
           "name": "group_summary",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "group_summary_id",
-          "required": true,
-          "promotion_group": "group_summary",
-          "table_type": "cell_vector_family_qc_group_summary"
-        }
-      ],
-      "dependencies": [
-        {
-          "requirement_id": "scworkbench_runtime",
-          "kind": "r_package",
-          "name": "scworkbench",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=0.1.0,<0.2.0"
-          },
-          "disposition": "required",
-          "import_probe": "wb_prim_obs_table"
+          "table_type": "cell_vector_family_qc_group_summary",
+          "entity_kind": "signal_key_group"
         }
       ],
       "promotion_closure": {
@@ -1205,42 +888,6 @@
           "group_summary"
         ]
       },
-      "replay_equivalence": {
-        "key_summary": "exact_canonical_value",
-        "pairwise_summary": "exact_canonical_value",
-        "group_summary": "exact_canonical_value"
-      },
-      "retained_parameters": [
-        {
-          "name": "effective_signal_keys",
-          "source": "output_meta",
-          "output": "key_summary",
-          "field": "signal_keys"
-        },
-        {
-          "name": "n_keys",
-          "source": "output_row_count",
-          "output": "key_summary"
-        },
-        {
-          "name": "n_cells",
-          "source": "output_first_row",
-          "output": "key_summary",
-          "field": "n_cells_total"
-        },
-        {
-          "name": "has_grouping",
-          "source": "output_meta",
-          "output": "group_summary",
-          "field": "has_grouping"
-        },
-        {
-          "name": "grouping_levels",
-          "source": "output_meta",
-          "output": "group_summary",
-          "field": "grouping_levels"
-        }
-      ],
       "public_interface": {
         "intent": [
           "signal",
@@ -1298,18 +945,28 @@
       "title": "Graph Smooth Cell Vector Family",
       "description": "Smooth signal keys over nearest-neighbor geometry with authenticated source ancestry.",
       "runner": ".run_family_graph_smooth",
-      "inputs": [
+      "dependencies": [
         {
-          "name": "signal",
-          "kind": "cell_vector_family",
-          "required": true,
-          "alignment": "cell_ordered"
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.0,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
         },
         {
-          "name": "space",
-          "kind": "space",
-          "required": true,
-          "alignment": "cell_ordered"
+          "requirement_id": "rann_runtime",
+          "kind": "r_package",
+          "name": "RANN",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=2.6.0"
+          },
+          "disposition": "required",
+          "import_probe": "nn2"
         }
       ],
       "params_schema": {
@@ -1396,76 +1053,35 @@
         },
         "additionalProperties": false
       },
-      "dimension_policies": [
+      "inputs": [
         {
-          "output": "smoothed_signal",
-          "policy": "authenticated_output_axes_v1",
-          "shape": "cell_key_cartesian",
-          "cell_axis": {
-            "source": "effective_cells_v1",
-            "input": "signal"
-          },
-          "key_axis": {
-            "source": "input_keys_with_optional_selector_v1",
-            "input": "signal",
-            "selector_parameter": "signal_keys",
-            "no_selector_order": "first_occurrence_v1",
-            "selector_order": "normalized_parameter_order_v1",
-            "unknown_key_policy": "error",
-            "zero_key_policy": "error"
-          },
-          "row_order": "key_major_then_cell_v1",
-          "missing_values": "canonical_null_allowed"
+          "name": "signal",
+          "kind": "cell_vector_family",
+          "participation": "selected"
         },
         {
-          "output": "smoothing_summary",
-          "policy": "data_dependent_table_v1"
+          "name": "space",
+          "kind": "space",
+          "participation": "selected"
         }
       ],
       "outputs": [
         {
           "name": "smoothed_signal",
-          "category": "terminal_artifact",
           "kind": "cell_vector_family",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "smoothed_signal_id",
-          "required": true,
-          "promotion_group": "smoothing",
-          "value_kind": "continuous"
+          "value_kind": "continuous",
+          "axis_source": "signal",
+          "key_axis": {
+            "source": "input_keys",
+            "selector_parameter": "signal_keys"
+          },
+          "key_selector_parameter": "signal_keys"
         },
         {
           "name": "smoothing_summary",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "smoothing_summary_id",
-          "required": true,
-          "promotion_group": "smoothing",
-          "table_type": "cell_vector_family_graph_smooth_summary"
-        }
-      ],
-      "dependencies": [
-        {
-          "requirement_id": "scworkbench_runtime",
-          "kind": "r_package",
-          "name": "scworkbench",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=0.1.0,<0.2.0"
-          },
-          "disposition": "required",
-          "import_probe": "wb_prim_obs_table"
-        },
-        {
-          "requirement_id": "rann_runtime",
-          "kind": "r_package",
-          "name": "RANN",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=2.6.0"
-          },
-          "disposition": "required",
-          "import_probe": "nn2"
+          "table_type": "cell_vector_family_graph_smooth_summary",
+          "entity_kind": "signal_key"
         }
       ],
       "promotion_closure": {
@@ -1478,57 +1094,6 @@
           "smoothing_summary"
         ]
       },
-      "replay_equivalence": {
-        "smoothed_signal": "exact_canonical_value",
-        "smoothing_summary": "exact_canonical_value"
-      },
-      "provenance_reads": [
-        {
-          "name": "source_ancestry",
-          "category": "authenticated_core_provenance_snapshot",
-          "kind": "artifact_ancestry",
-          "reader": "read_artifact_ancestry",
-          "input": "signal",
-          "activation": "when_resolved_from_artifact",
-          "lifecycle_policy": "require_current",
-          "parameter_assertions": {
-            "artifact_id": "source_signal_artifact_id",
-            "run_id": "source_run_id",
-            "snapshot_id": "source_snapshot_id"
-          }
-        }
-      ],
-      "retained_parameters": [
-        {
-          "name": "effective_signal_keys",
-          "source": "output_meta",
-          "output": "smoothing_summary",
-          "field": "selected_keys"
-        },
-        {
-          "name": "n_keys",
-          "source": "output_row_count",
-          "output": "smoothing_summary"
-        },
-        {
-          "name": "n_cells",
-          "source": "output_first_row",
-          "output": "smoothing_summary",
-          "field": "n_cells"
-        },
-        {
-          "name": "source_space_id",
-          "source": "output_meta",
-          "output": "smoothing_summary",
-          "field": "source_space_id"
-        },
-        {
-          "name": "smoothing_method",
-          "source": "output_meta",
-          "output": "smoothing_summary",
-          "field": "smoothing_method"
-        }
-      ],
       "public_interface": {
         "intent": [
           "signal",
@@ -1614,7 +1179,19 @@
             "description": "Per-key smoothing diagnostics and parameter echo."
           }
         ]
-      }
+      },
+      "registry_reads": [
+        {
+          "name": "source_ancestry",
+          "kind": "artifact_ancestry",
+          "input": "signal",
+          "parameter_assertions": {
+            "artifact_id": "source_signal_artifact_id",
+            "run_id": "source_run_id",
+            "snapshot_id": "source_snapshot_id"
+          }
+        }
+      ]
     },
     {
       "name": "cell_vector_winners",
@@ -1622,12 +1199,17 @@
       "title": "Cell Vector Winner Assignment",
       "description": "Assign deterministic winners and pruning diagnostics from a signal family.",
       "runner": ".run_cell_vector_winners",
-      "inputs": [
+      "dependencies": [
         {
-          "name": "signal",
-          "kind": "cell_vector_family",
-          "required": true,
-          "alignment": "cell_ordered"
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.0,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
         }
       ],
       "params_schema": {
@@ -1680,35 +1262,19 @@
         },
         "additionalProperties": false
       },
-      "dimension_policies": [
+      "inputs": [
         {
-          "output": "winners",
-          "policy": "data_dependent_table_v1"
+          "name": "signal",
+          "kind": "cell_vector_family",
+          "participation": "selected"
         }
       ],
       "outputs": [
         {
           "name": "winners",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "winners_id",
-          "required": true,
-          "promotion_group": "winners",
-          "table_type": "cell_vector_winners"
-        }
-      ],
-      "dependencies": [
-        {
-          "requirement_id": "scworkbench_runtime",
-          "kind": "r_package",
-          "name": "scworkbench",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=0.1.0,<0.2.0"
-          },
-          "disposition": "required",
-          "import_probe": "wb_prim_obs_table"
+          "table_type": "cell_vector_winners",
+          "entity_kind": "cell"
         }
       ],
       "promotion_closure": {
@@ -1716,34 +1282,6 @@
           "winners"
         ]
       },
-      "replay_equivalence": {
-        "winners": "exact_canonical_value"
-      },
-      "retained_parameters": [
-        {
-          "name": "effective_signal_keys",
-          "source": "output_meta",
-          "output": "winners",
-          "field": "vector_order"
-        },
-        {
-          "name": "n_cells",
-          "source": "output_row_count",
-          "output": "winners"
-        },
-        {
-          "name": "winner_method",
-          "source": "output_meta",
-          "output": "winners",
-          "field": "winner_method"
-        },
-        {
-          "name": "confidence_method",
-          "source": "output_meta",
-          "output": "winners",
-          "field": "confidence_method"
-        }
-      ],
       "public_interface": {
         "intent": [
           "signal",
@@ -1803,12 +1341,17 @@
       "title": "Winner Cell-Set Registration",
       "description": "Request atomic core-owned admission of the complete winner-derived cell-set family.",
       "runner": ".run_winner_cell_sets",
-      "inputs": [
+      "dependencies": [
         {
-          "name": "winners",
-          "kind": "obs_table",
-          "required": true,
-          "alignment": "none"
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.0,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
         }
       ],
       "params_schema": {
@@ -1853,63 +1396,35 @@
         },
         "additionalProperties": false
       },
-      "dimension_policies": [
+      "inputs": [
         {
-          "output": "manifest",
-          "policy": "data_dependent_table_v1"
+          "name": "winners",
+          "kind": "obs_table",
+          "participation": "reference"
         }
       ],
       "outputs": [
         {
           "name": "manifest",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "manifest_id",
-          "required": true,
-          "promotion_group": "winner_family",
-          "table_type": "winner_cell_set_manifest"
+          "table_type": "winner_cell_set_manifest",
+          "entity_kind": "cell_set"
         },
         {
           "name": "cell_set_family",
-          "category": "core_registry_request",
-          "kind": "cell_set_family_admission",
-          "storage_profile": "cell_set_family_admission_v1",
-          "allocated_id_key": "cell_set_family_id",
-          "required": true,
-          "promotion_group": "winner_family"
-        }
-      ],
-      "dependencies": [
-        {
-          "requirement_id": "scworkbench_runtime",
-          "kind": "r_package",
-          "name": "scworkbench",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=0.1.0,<0.2.0"
-          },
-          "disposition": "required",
-          "import_probe": "wb_prim_obs_table"
+          "kind": "cell_set_family_admission"
         }
       ],
       "promotion_closure": {
         "manifest": [
-          "cell_set_family",
-          "manifest"
+          "manifest",
+          "cell_set_family"
+        ],
+        "cell_set_family": [
+          "manifest",
+          "cell_set_family"
         ]
       },
-      "replay_equivalence": {
-        "manifest": "exact_canonical_value",
-        "cell_set_family": "exact_family_membership_and_order"
-      },
-      "retained_parameters": [
-        {
-          "name": "n_cell_sets",
-          "source": "output_row_count",
-          "output": "manifest"
-        }
-      ],
       "public_interface": {
         "intent": [
           "signal",
@@ -1978,12 +1493,17 @@
       "title": "Feature-Set Matrix Overlap QC",
       "description": "Screen authenticated feature-set-registry entries against a matrix universe.",
       "runner": ".run_feature_set_overlap_qc",
-      "inputs": [
+      "dependencies": [
         {
-          "name": "matrix",
-          "kind": "matrix",
-          "required": true,
-          "alignment": "cell_and_feature_ordered"
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.0,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
         }
       ],
       "params_schema": {
@@ -2042,49 +1562,26 @@
         },
         "additionalProperties": false
       },
-      "dimension_policies": [
+      "inputs": [
         {
-          "output": "overlap_qc",
-          "policy": "data_dependent_table_v1"
-        },
-        {
-          "output": "namespace_summary",
-          "policy": "data_dependent_table_v1"
+          "name": "matrix",
+          "kind": "matrix",
+          "participation": "selected",
+          "read_mode": "metadata_only"
         }
       ],
       "outputs": [
         {
           "name": "overlap_qc",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "overlap_qc_id",
-          "required": true,
-          "promotion_group": "overlap",
-          "table_type": "feature_set_overlap_qc"
+          "table_type": "feature_set_overlap_qc",
+          "entity_kind": "feature_set"
         },
         {
           "name": "namespace_summary",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "namespace_summary_id",
-          "required": true,
-          "promotion_group": "overlap",
-          "table_type": "feature_set_overlap_qc_summary"
-        }
-      ],
-      "dependencies": [
-        {
-          "requirement_id": "scworkbench_runtime",
-          "kind": "r_package",
-          "name": "scworkbench",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=0.1.0,<0.2.0"
-          },
-          "disposition": "required",
-          "import_probe": "wb_prim_obs_table"
+          "table_type": "feature_set_overlap_qc_summary",
+          "entity_kind": "namespace"
         }
       ],
       "promotion_closure": {
@@ -2097,50 +1594,6 @@
           "overlap_qc"
         ]
       },
-      "replay_equivalence": {
-        "overlap_qc": "exact_canonical_value",
-        "namespace_summary": "exact_canonical_value"
-      },
-      "registry_reads": [
-        {
-          "name": "feature_sets",
-          "category": "authenticated_core_registry_snapshot",
-          "kind": "feature_set_registry",
-          "reader": "read_feature_set_registry",
-          "matrix_input": "matrix",
-          "namespace_parameter": "namespace",
-          "namespaces_parameter": "namespaces",
-          "feature_sets_parameter": "feature_sets",
-          "no_selector_policy": "all_namespaces",
-          "empty_match_policy": "error"
-        }
-      ],
-      "retained_parameters": [
-        {
-          "name": "matrix_id",
-          "source": "output_meta",
-          "output": "overlap_qc",
-          "field": "matrix_id"
-        },
-        {
-          "name": "effective_namespaces",
-          "source": "output_meta",
-          "output": "overlap_qc",
-          "field": "namespaces"
-        },
-        {
-          "name": "operation_marker",
-          "source": "output_meta",
-          "output": "overlap_qc",
-          "field": "op"
-        },
-        {
-          "name": "effective_max_set_size",
-          "source": "output_meta",
-          "output": "overlap_qc",
-          "field": "max_set_size"
-        }
-      ],
       "public_interface": {
         "intent": [
           "feature_set",
@@ -2203,7 +1656,19 @@
             "description": "Namespace-level count and overlap summaries."
           }
         ]
-      }
+      },
+      "registry_reads": [
+        {
+          "name": "feature_sets",
+          "kind": "feature_set_registry",
+          "matrix_input": "matrix",
+          "namespace_parameter": "namespace",
+          "namespaces_parameter": "namespaces",
+          "feature_sets_parameter": "feature_sets",
+          "no_selector_policy": "all_namespaces",
+          "empty_match_policy": "error"
+        }
+      ]
     },
     {
       "name": "pathway_enrich",
@@ -2211,18 +1676,17 @@
       "title": "Pathway Enrichment",
       "description": "Hypergeometric enrichment against an authenticated feature-set namespace snapshot.",
       "runner": ".run_pathway_enrich",
-      "inputs": [
+      "dependencies": [
         {
-          "name": "matrix",
-          "kind": "matrix",
-          "required": true,
-          "alignment": "cell_and_feature_ordered"
-        },
-        {
-          "name": "feature_table",
-          "kind": "feature_table",
-          "required": true,
-          "alignment": "feature_ordered"
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.0,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
         }
       ],
       "params_schema": {
@@ -2289,35 +1753,29 @@
           "namespace"
         ]
       },
-      "dimension_policies": [
+      "inputs": [
         {
-          "output": "pathways",
-          "policy": "data_dependent_table_v1"
+          "name": "matrix",
+          "kind": "matrix",
+          "participation": "selected",
+          "read_mode": "metadata_only"
+        },
+        {
+          "name": "feature_table",
+          "kind": "feature_table",
+          "participation": "reference",
+          "feature_associations": {
+            "policy": "supplied",
+            "registry_source": "matrix"
+          }
         }
       ],
       "outputs": [
         {
           "name": "pathways",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "pathways_id",
-          "required": true,
-          "promotion_group": "pathways",
-          "table_type": "pathway_enrich"
-        }
-      ],
-      "dependencies": [
-        {
-          "requirement_id": "scworkbench_runtime",
-          "kind": "r_package",
-          "name": "scworkbench",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=0.1.0,<0.2.0"
-          },
-          "disposition": "required",
-          "import_probe": "wb_prim_obs_table"
+          "table_type": "pathway_enrich",
+          "entity_kind": "pathway"
         }
       ],
       "promotion_closure": {
@@ -2325,46 +1783,6 @@
           "pathways"
         ]
       },
-      "replay_equivalence": {
-        "pathways": "exact_canonical_value"
-      },
-      "registry_reads": [
-        {
-          "name": "feature_sets",
-          "category": "authenticated_core_registry_snapshot",
-          "kind": "feature_set_registry",
-          "reader": "read_feature_set_registry",
-          "matrix_input": "matrix",
-          "namespace_parameter": "namespace",
-          "no_selector_policy": "all_namespaces",
-          "empty_match_policy": "error"
-        }
-      ],
-      "retained_parameters": [
-        {
-          "name": "matrix_id",
-          "source": "output_meta",
-          "output": "pathways",
-          "field": "matrix_id"
-        },
-        {
-          "name": "n_query",
-          "source": "output_meta",
-          "output": "pathways",
-          "field": "query_size"
-        },
-        {
-          "name": "n_universe",
-          "source": "output_meta",
-          "output": "pathways",
-          "field": "universe_size"
-        },
-        {
-          "name": "n_pathways",
-          "source": "output_row_count",
-          "output": "pathways"
-        }
-      ],
       "public_interface": {
         "intent": [
           "pathway",
@@ -2445,7 +1863,17 @@
             "description": "Pathway enrichment statistics for one namespace."
           }
         ]
-      }
+      },
+      "registry_reads": [
+        {
+          "name": "feature_sets",
+          "kind": "feature_set_registry",
+          "matrix_input": "matrix",
+          "namespace_parameter": "namespace",
+          "no_selector_policy": "all_namespaces",
+          "empty_match_policy": "error"
+        }
+      ]
     },
     {
       "name": "fixed_feature_mean",
@@ -2453,18 +1881,17 @@
       "title": "Fixed feature mean",
       "description": "Fixed positive weighted means with matched-weight normalization, no sampled controls or learned calibration.",
       "runner": ".run_fixed_feature_mean",
-      "inputs": [
+      "dependencies": [
         {
-          "name": "matrix",
-          "kind": "matrix",
-          "required": true,
-          "alignment": "cell_and_feature_ordered"
-        },
-        {
-          "name": "weights",
-          "kind": "obs_table",
-          "required": false,
-          "alignment": "none"
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.1,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
         }
       ],
       "params_schema": {
@@ -2523,71 +1950,40 @@
         ],
         "additionalProperties": false
       },
-      "dimension_policies": [
+      "inputs": [
         {
-          "output": "scores",
-          "policy": "authenticated_output_axes_v1",
-          "shape": "cell_key_cartesian",
-          "cell_axis": {
-            "source": "effective_cells_v1",
-            "input": "matrix"
-          },
-          "key_axis": {
-            "source": "resolved_parameter_feature_groups_v1",
-            "groups_parameter": "features",
-            "matrix_input": "matrix",
-            "name_prefix_parameter": "name",
-            "matching": "exact_feature_id_v1",
-            "normalization": "ordered_unique_features_v1",
-            "generated_names": "legacy_module_group_names_v1",
-            "missing_feature_policy": {
-              "source": "parameter_v1",
-              "parameter": "missing_features_policy"
-            },
-            "empty_group_policy": "error",
-            "zero_key_policy": "error"
-          },
-          "row_order": "key_major_then_cell_v1",
-          "missing_values": "forbidden"
+          "name": "matrix",
+          "kind": "matrix",
+          "participation": "selected",
+          "read_mode": "ordered_cells",
+          "reader_name": "matrix_chunks",
+          "block_size_parameter": "chunk_size"
         },
         {
-          "output": "membership",
-          "policy": "data_dependent_table_v1"
+          "name": "weights",
+          "kind": "obs_table",
+          "participation": "reference",
+          "required": false
         }
       ],
       "outputs": [
         {
           "name": "scores",
-          "category": "terminal_artifact",
           "kind": "cell_vector_family",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "scores_id",
-          "required": true,
-          "promotion_group": "fixed_mean",
-          "value_kind": "continuous"
+          "value_kind": "continuous",
+          "axis_source": "matrix",
+          "key_axis": {
+            "source": "feature_groups",
+            "parameter": "features",
+            "empty_groups": "error",
+            "name_parameter": "name"
+          }
         },
         {
           "name": "membership",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "membership_id",
-          "required": true,
-          "promotion_group": "fixed_mean",
-          "table_type": "fixed_feature_mean_membership"
-        }
-      ],
-      "dependencies": [
-        {
-          "requirement_id": "scworkbench_runtime",
-          "kind": "r_package",
-          "name": "scworkbench",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=0.1.1,<0.2.0"
-          },
-          "disposition": "required",
-          "import_probe": "wb_prim_obs_table"
+          "table_type": "fixed_feature_mean_membership",
+          "entity_kind": "set_feature"
         }
       ],
       "promotion_closure": {
@@ -2600,22 +1996,6 @@
           "scores"
         ]
       },
-      "replay_equivalence": {
-        "scores": "exact_canonical_value",
-        "membership": "exact_canonical_value"
-      },
-      "retained_parameters": [
-        {
-          "name": "fixed_definitions",
-          "source": "parameter_value",
-          "parameter": "features"
-        },
-        {
-          "name": "missing_features_policy",
-          "source": "parameter_value",
-          "parameter": "missing_features_policy"
-        }
-      ],
       "public_interface": {
         "intent": [
           "feature_set",
@@ -2680,31 +2060,7 @@
             "description": "Matched/missing membership and raw/effective weights."
           }
         ]
-      },
-      "typed_slice_reads": [
-        {
-          "name": "matrix_chunks",
-          "input": "matrix",
-          "reader": "read_typed_slices",
-          "kind": "matrix",
-          "supported_axes": [
-            "cells"
-          ],
-          "chunk_axis": "cells",
-          "chunk_size_parameter": "chunk_size",
-          "call_discipline": "ordered_partition_exactly_once",
-          "empty_selection_policy": "reject",
-          "duplicate_policy": "reject",
-          "selection": {
-            "cells": {
-              "policy": "effective_input_axis_v1"
-            },
-            "features": {
-              "policy": "effective_input_axis_v1"
-            }
-          }
-        }
-      ]
+      }
     },
     {
       "name": "fixed_feature_mean_table",
@@ -2712,18 +2068,17 @@
       "title": "Fixed feature mean for non-cell contrasts",
       "description": "Fixed positive weighted means with matched-weight normalization, no sampled controls or learned calibration.",
       "runner": ".run_fixed_feature_mean_table",
-      "inputs": [
+      "dependencies": [
         {
-          "name": "contrasts",
-          "kind": "obs_table",
-          "required": true,
-          "alignment": "none"
-        },
-        {
-          "name": "weights",
-          "kind": "obs_table",
-          "required": false,
-          "alignment": "none"
+          "requirement_id": "scworkbench_runtime",
+          "kind": "r_package",
+          "name": "scworkbench",
+          "version": {
+            "scheme": "r_package_version_constraint_v1",
+            "specifier": ">=0.1.1,<0.2.0"
+          },
+          "disposition": "required",
+          "import_probe": "wb_prim_obs_table"
         }
       ],
       "params_schema": {
@@ -2791,49 +2146,31 @@
         ],
         "additionalProperties": false
       },
-      "dimension_policies": [
+      "inputs": [
         {
-          "output": "scores",
-          "policy": "data_dependent_table_v1"
+          "name": "contrasts",
+          "kind": "obs_table",
+          "participation": "reference"
         },
         {
-          "output": "membership",
-          "policy": "data_dependent_table_v1"
+          "name": "weights",
+          "kind": "obs_table",
+          "participation": "reference",
+          "required": false
         }
       ],
       "outputs": [
         {
           "name": "scores",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "scores_id",
-          "required": true,
-          "promotion_group": "fixed_mean",
-          "table_type": "fixed_feature_mean_scores"
+          "table_type": "fixed_feature_mean_scores",
+          "entity_kind": "set_observation"
         },
         {
           "name": "membership",
-          "category": "terminal_artifact",
           "kind": "obs_table",
-          "storage_profile": "terminal_primitive_v1",
-          "allocated_id_key": "membership_id",
-          "required": true,
-          "promotion_group": "fixed_mean",
-          "table_type": "fixed_feature_mean_membership"
-        }
-      ],
-      "dependencies": [
-        {
-          "requirement_id": "scworkbench_runtime",
-          "kind": "r_package",
-          "name": "scworkbench",
-          "version": {
-            "scheme": "r_package_version_constraint_v1",
-            "specifier": ">=0.1.1,<0.2.0"
-          },
-          "disposition": "required",
-          "import_probe": "wb_prim_obs_table"
+          "table_type": "fixed_feature_mean_membership",
+          "entity_kind": "set_feature"
         }
       ],
       "promotion_closure": {
@@ -2846,22 +2183,6 @@
           "scores"
         ]
       },
-      "replay_equivalence": {
-        "scores": "exact_canonical_value",
-        "membership": "exact_canonical_value"
-      },
-      "retained_parameters": [
-        {
-          "name": "fixed_definitions",
-          "source": "parameter_value",
-          "parameter": "features"
-        },
-        {
-          "name": "missing_features_policy",
-          "source": "parameter_value",
-          "parameter": "missing_features_policy"
-        }
-      ],
       "public_interface": {
         "intent": [
           "feature_set",
@@ -2938,5 +2259,10 @@
         ]
       }
     }
-  ]
+  ],
+  "package": {
+    "name": "scwbGenePrograms",
+    "version": "0.1.0"
+  },
+  "schema_version": "scworkbench.operation_pack.current"
 }
