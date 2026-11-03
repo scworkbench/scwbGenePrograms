@@ -74,16 +74,16 @@ for bounded contrast tables, not atlas-size expression. Observations and feature
 universes retain first-occurrence order; programmes retain parameter order.
 Outputs have `set`, `observation`, `score` columns and never imply cell identities.
 
-This candidate migrates the owning manifest to existing ABI4 so alignment `none`
-tables can execute with an empty effective cell axis. No graph is needed. The ten
-original operation objects and method sources are unchanged; their qualified
-names and scientific defaults remain. Core compatibility now requires
-`>=0.1.1,<0.2.0`, ABI exactly4. Manifest/pack/distribution and ABI-versioned
-operation-definition identities change, including for the ten old methods. Keep
-the frozen ABI3 distribution for historical execution/replay; this candidate
-makes no old/new execution-identity equivalence promise. Retained output
-inspection remains pack-free.
+The current contract admits non-cell tables with an empty effective cell axis.
+No graph is needed for table scoring. Scientific parameters and qualified method
+names retain their original meaning; current declaration/distribution identities
+describe this source. Historical bundles use their original release. Retained
+native outputs remain inspectable without the producing pack.
 
 The current declaration is the authored source of scientific parameters and primitive roles. All twelve methods retain their original schemas and calculations. Optional weight/grouping inputs remain optional; runtime family keys and sparse input membership are explicit. Reduction retains all seven terminals. Registry and cell-set admission use the existing core owners and minimal invocation facts.
 
 The historical ABI manifest generator and transport/receipt equivalence tools are retired from this source distribution. Their original code and evidence remain in Git and the migration evidence archive. Current contract tests execute public sessions; fixed-mean tests include asymmetric hand oracles, retained/fresh consumers and input guards. Numerical callback comparison evidence covers all twelve original methods in the unchanged CPU R4.5.2 image.
+
+The migration preserves an original `cell_vector_family_reduce` limitation:
+selecting exactly one signal key raises an error in the unchanged callback.
+New single-key reduction support is not claimed.

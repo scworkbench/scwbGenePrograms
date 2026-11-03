@@ -3,7 +3,7 @@ Type: Package
 Title: Gene Program Operations for scworkbench
 Version: 0.1.0
 Authors@R: person("Hendrik A.", "de Weerd", role = c("aut", "cre"), email = "dirkdeweerd.work@gmail.com")
-Description: Explicitly activated ABI v4 operation pack providing gene-program
+Description: Explicitly activated current operation pack providing gene-program
     scoring, calibration, quality-control, winner, registry-admission, and
     pathway-enrichment operations for scworkbench.
 License: MIT + file LICENSE
