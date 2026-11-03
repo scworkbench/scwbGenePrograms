@@ -130,7 +130,7 @@ test_fixed_feature_mean_table_negatives <- function(root) {
   b<-wb_init_bundle(root);on.exit(wb_close_bundle(b))
   d<-data.frame(feature=rep(c('g2','g1'),2),observation=rep(c('wellB','wellA'),each=2),value=c(-2,4,8,6))
   invalid<-list(incomplete=d[-1,],duplicate=rbind(d,d[1,]),nonfinite=transform(d,value=c(Inf,4,8,6)))
-  expected<-c(incomplete='complete feature-by-observation',duplicate='Duplicate feature-observation',nonfinite='Canonical identity numbers must be finite scalar values.')
+  expected<-c(incomplete='complete feature-by-observation',duplicate='Duplicate feature-observation',nonfinite='Contrasts require nonempty keys and finite numeric values.')
   for(name in names(invalid)) {
     input<-scworkbench::wb_prim_obs_table(invalid[[name]],table_type='feature_contrasts')
     e<-tryCatch(wb_session_run_op(wb_session_new(),b,'scwbgeneprograms::fixed_feature_mean_table',
