@@ -92,7 +92,7 @@
           "name": "matrix",
           "kind": "matrix",
           "participation": "selected",
-          "read_mode": "indexed_selection"
+          "read_mode": "indexed_multipass"
         }
       ],
       "outputs": [
