@@ -62,4 +62,3 @@ geneprogram_execute <- function(fixture, name, inputs, params = list()) {
 }
 
 geneprogram_output <- function(result, name) result$outputs[[name]]
-
