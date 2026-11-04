@@ -7,7 +7,8 @@
   label <- rep(unknown, length(cells)); top <- second <- margin <- rep(NA_real_, length(cells))
   reason <- rep("none", length(cells))
   for (i in seq_along(cells)) {
-    vals <- mat[i, ]; ok <- is.finite(vals)
+    # Scalar matrix rows drop their sole key name; retain the actual key axis.
+    vals <- stats::setNames(mat[i, ], colnames(mat)); ok <- is.finite(vals)
     if (!any(ok)) next
     ordered <- order(vals[ok], decreasing = TRUE, na.last = TRUE)
     vv <- vals[ok][ordered]; kk <- names(vals[ok])[ordered]
