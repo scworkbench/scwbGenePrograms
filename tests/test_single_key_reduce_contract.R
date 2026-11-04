@@ -95,6 +95,11 @@ test_geneprogram_single_key_reduce_public_contract <- function() {
     "scwbgeneprograms::cell_vector_family_reduce", inputs = list(signal = signal,
       signal_keys = "B", cell_set = "all", min_cells = 1L))
   session <- result$session
-  stopifnot(identical(result$run$outputs, .gp_single_key_outputs(signal, signal_keys = "B")))
+  # The public bounded reader issues B's cells in the logical session order;
+  # the direct callback above receives its caller's raw occurrence order.
+  issued <- scworkbench::wb_prim_cell_vector_family(c("B", "B"),
+    c("c3", "c2"), c(4, 3))
+  stopifnot(identical(result$run$outputs, .gp_single_key_outputs(issued, signal_keys = "B")),
+    identical(result$run$outputs$label$cell_id, c("c3", "c2")))
   TRUE
 }
