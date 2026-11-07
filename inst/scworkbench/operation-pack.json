@@ -1314,17 +1314,17 @@
           {
             "name": "source_score_artifact_id",
             "type": "string",
-            "help": "Optional source cell_vector_family artifact ID copied into winner table metadata."
+            "help": "Optional caller annotation recorded in invocation parameters only; not authenticated source authority."
           },
           {
             "name": "source_run_id",
             "type": "string",
-            "help": "Optional source run ID copied into winner table metadata."
+            "help": "Optional caller annotation recorded in invocation parameters only; not authenticated source authority."
           },
           {
             "name": "source_snapshot_id",
             "type": "string",
-            "help": "Optional source provenance snapshot ID copied into winner table metadata."
+            "help": "Optional caller annotation recorded in invocation parameters only; not authenticated source authority."
           }
         ],
         "outputs": [
@@ -1442,7 +1442,7 @@
           {
             "name": "source_winner_artifact_id",
             "type": "string",
-            "help": "Optional source winner obs_table artifact ID copied into manifest metadata."
+            "help": "Optional caller annotation recorded in invocation parameters only; not authenticated source authority."
           },
           {
             "name": "cell_set_prefix",
@@ -2262,7 +2262,7 @@
   ],
   "package": {
     "name": "scwbGenePrograms",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "schema_version": "scworkbench.operation_pack.current"
 }

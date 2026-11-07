@@ -50,10 +50,9 @@
     tie_count = tie_count, winner_count = winner_count, passes_pruning = passes,
     pruning_status = status, pruned_winner = ifelse(is.na(pruned), "", pruned),
     pruned_cell_set = ifelse(is.na(set_name), "", set_name), stringsAsFactors = FALSE)
-  meta <- list(source_score_artifact_id = .gp_scalar(params$source_score_artifact_id, NA_character_),
-    source_run_id = .gp_scalar(params$source_run_id, NA_character_),
-    source_snapshot_id = .gp_scalar(params$source_snapshot_id, NA_character_),
-    vector_order = keys, winner_method = "argmax", tie_method = tie_method,
+  # Optional source_* caller annotations remain recorded in run parameters.
+  # Actual producer authority comes from native input/DAG provenance.
+  meta <- list(vector_order = keys, winner_method = "argmax", tie_method = tie_method,
     min_winners = min_winners, confidence_method = "margin * winner_percentile",
     confidence_rank_method = "rank(-confidence_score), low=max, high=min",
     scworkbench_version = as.character(utils::packageVersion("scworkbench")))
@@ -82,22 +81,11 @@
   })
   rows <- lapply(seq_along(keys), function(i) data.frame(
     cell_set = sets[[i]]$name, winner = keys[[i]], n_cells = length(sets[[i]]$cells),
-    selection_rule = sets[[i]]$selection_rule,
-    source_winner_artifact_id = .gp_scalar(params$source_winner_artifact_id),
-    source_score_artifact_id = .gp_scalar(winners$meta$source_score_artifact_id),
-    source_run_id = .gp_scalar(winners$meta$source_run_id),
-    source_snapshot_id = .gp_scalar(winners$meta$source_snapshot_id),
-    stringsAsFactors = FALSE))
+    selection_rule = sets[[i]]$selection_rule, stringsAsFactors = FALSE))
   manifest <- if (length(rows)) do.call(rbind, rows) else data.frame(
     cell_set = character(), winner = character(), n_cells = integer(),
-    selection_rule = character(), source_winner_artifact_id = character(),
-    source_score_artifact_id = character(), source_run_id = character(),
-    source_snapshot_id = character(), stringsAsFactors = FALSE)
-  meta <- list(source_winner_artifact_id = .gp_scalar(params$source_winner_artifact_id),
-    source_score_artifact_id = .gp_scalar(winners$meta$source_score_artifact_id),
-    source_run_id = .gp_scalar(winners$meta$source_run_id),
-    source_snapshot_id = .gp_scalar(winners$meta$source_snapshot_id),
-    cell_set_prefix = prefix, winner_col = winner_col, passes_col = passes_col,
+    selection_rule = character(), stringsAsFactors = FALSE)
+  meta <- list(cell_set_prefix = prefix, winner_col = winner_col, passes_col = passes_col,
     replace = isTRUE(params$replace %||% TRUE))
   .gp_write(writers, "manifest", scworkbench::wb_prim_obs_table(manifest,
     "winner_cell_set_manifest", "cell_set", meta))
@@ -106,8 +94,9 @@
     mode = if (isTRUE(params$replace %||% TRUE)) "replace" else "add",
     source = list(label = as.character(params$source %||% "cell_vector_winners")[1],
       created_by = if (is.null(params$created_by)) NULL else as.character(params$created_by)[1],
-      input_artifact_id = if (is.null(params$source_winner_artifact_id)) NULL else as.character(params$source_winner_artifact_id)[1],
-      input_run_id = if (is.null(winners$meta$source_run_id) || is.na(winners$meta$source_run_id)) NULL else as.character(winners$meta$source_run_id)[1],
-      input_snapshot_id = if (is.null(winners$meta$source_snapshot_id) || is.na(winners$meta$source_snapshot_id)) NULL else as.character(winners$meta$source_snapshot_id)[1])))
+      # The admitted set binds to this native run; its actual winners input
+      # and upstream producers remain in core receipts, bindings and the DAG.
+      # Do not copy unauthenticated table labels into admission provenance.
+      input_artifact_id = NULL, input_run_id = NULL, input_snapshot_id = NULL)))
   invisible(list(status = "ok"))
 }

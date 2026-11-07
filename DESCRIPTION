@@ -1,7 +1,7 @@
 Package: scwbGenePrograms
 Type: Package
 Title: Gene Program Operations for scworkbench
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: person("Hendrik A.", "de Weerd", role = c("aut", "cre"), email = "dirkdeweerd.work@gmail.com")
 Description: Explicitly activated current operation pack providing gene-program
     scoring, calibration, quality-control, winner, registry-admission, and

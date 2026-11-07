@@ -87,3 +87,18 @@ The historical ABI manifest generator and transport/receipt equivalence tools ar
 The migration preserves an original `cell_vector_family_reduce` limitation:
 selecting exactly one signal key raises an error in the unchanged callback.
 New single-key reduction support is not claimed.
+
+Version 0.1.1 keeps occurrence provenance in core native run inputs, DAG and
+registry admission records. Smoothing summaries omit `source_signal_artifact_id`,
+`source_run_id` and `source_snapshot_id`; the existing authenticated ancestry read
+and parameter assertions remain active. Winner tables omit their three source
+occurrence metadata fields. Their optional `source_*` parameters are caller
+annotations recorded in invocation parameters, and establish no source authority.
+Winner-cell-set manifests omit the four source occurrence fields from rows and
+metadata, including empty manifests. Their admission requests keep stable source
+labels and `created_by`, with nullable occurrence source fields left NULL in both
+staged and retained cases. Use `wb_operation_pack_registry_receipts()` and
+`wb_prov_run_details()` to follow sets to the admission run and its actual winners
+and score producers; labels copied from winner metadata are no longer used as
+provenance. Membership, selection rules, winner arithmetic and pruning are
+unchanged. Historical payloads and admission receipts are unchanged.

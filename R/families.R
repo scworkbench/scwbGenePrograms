@@ -223,13 +223,9 @@
     }
   }
   ancestry <- if ("source_ancestry" %in% names(readers)) readers$source_ancestry() else list()
-  source_artifact <- params$source_signal_artifact_id %||% ancestry$artifact_id
-  source_run <- params$source_run_id %||% ancestry$source_run_id
-  source_snapshot <- params$source_snapshot_id %||% ancestry$source_snapshot_id
-  meta <- list(source_signal_artifact_id = .gp_scalar(source_artifact, NA_character_),
-    source_run_id = .gp_scalar(source_run, NA_character_),
-    source_snapshot_id = .gp_scalar(source_snapshot, NA_character_),
-    source_space_id = space$space_id, neighbor_artifact_id = NA_character_,
+  # The ancestry read still validates actual source facts and caller assertions.
+  # Occurrences belong to native invocation provenance, not scientific metadata.
+  meta <- list(source_space_id = space$space_id, neighbor_artifact_id = NA_character_,
     selected_keys = sm$keys, selected_cells = NA_character_,
     n_cells_input_signal = nrow(sm$matrix), n_cells_smoothed = nrow(out),
     dims = if (is.null(dims)) NULL else as.integer(dims), k = as.integer(k), alpha = alpha,
