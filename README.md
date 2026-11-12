@@ -1,8 +1,8 @@
 # scwbGenePrograms
 
 `scwbGenePrograms` is an explicitly activated scworkbench current operation pack.
-This candidate retains the ten gene-program operations extracted during
-Core-to-Packs Phase 3B and adds fixed feature means for cell and non-cell data.
+The pack contains twelve methods: ten gene-program operations plus fixed
+feature means for cell and non-cell data.
 Installation is inert. Activate it explicitly:
 
 ```r
