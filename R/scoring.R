@@ -37,9 +37,8 @@
     ctl <- readers$matrix(features = controls, cells = cells)$values
     values[[i]] <- as.numeric(Matrix::colMeans(mod) - Matrix::colMeans(ctl))
   }
-  out <- scworkbench::wb_prim_cell_vector_family(rep(keys, each = length(cells)),
-    rep(cells, times = length(keys)), unlist(values, use.names = FALSE),
-    value_type = "continuous")
+  out <- scworkbench::wb_prim_cell_vector_family(keys, cells, do.call(rbind, values),
+    value_type = "continuous", row_order = "key_major")
   .gp_write(writers, "module_scores", out)
   invisible(list(status = "ok"))
 }
@@ -58,7 +57,8 @@
 
 .gp_ucell_summary <- function(meta, family, matrix_id, policy) {
   rows <- lapply(names(meta), function(key) {
-    vals <- family$value[family$key == key]
+    vals <- if (is.matrix(family$value))
+      as.numeric(family$value[match(key, family$key), ]) else family$value[family$key == key]
     q <- stats::quantile(vals, c(.25, .5, .75), na.rm = TRUE,
       names = FALSE, type = 7)
     m <- meta[[key]]
@@ -111,9 +111,8 @@
   merged <- do.call(rbind, pieces)
   merged <- merged[match(cells, rownames(merged)), names(groups), drop = FALSE]
   family <- scworkbench::wb_prim_cell_vector_family(
-    rep(names(groups), each = length(cells)), rep(cells, times = length(groups)),
-    unlist(lapply(names(groups), function(key) as.numeric(merged[[key]])),
-      use.names = FALSE), value_type = "continuous")
+    names(groups), cells, t(as.matrix(merged)),
+    value_type = "continuous", row_order = "key_major")
   .gp_write(writers, "signature_scores", family)
   .gp_write(writers, "signature_summary", .gp_ucell_summary(meta, family,
     matrix_id, policy))

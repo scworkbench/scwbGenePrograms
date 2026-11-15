@@ -1,7 +1,7 @@
 Package: scwbGenePrograms
 Type: Package
 Title: Gene Program Operations for scworkbench
-Version: 0.1.1
+Version: 0.1.2
 Authors@R: person("Hendrik A.", "de Weerd", role = c("aut", "cre"), email = "dirkdeweerd.work@gmail.com")
 Description: Explicitly activated current operation pack providing gene-program
     scoring, calibration, quality-control, winner, registry-admission, and
@@ -9,6 +9,6 @@ Description: Explicitly activated current operation pack providing gene-program
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
-Imports: scworkbench, jsonlite, Matrix, methods, stats, utils
+Imports: scworkbench (>= 0.1.10), jsonlite, Matrix, methods, stats, utils
 Suggests: BiocParallel, devtools, RANN, UCell
 RoxygenNote: 7.3.3

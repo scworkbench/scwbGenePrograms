@@ -56,9 +56,10 @@ test_fixed_feature_mean_contract <- function(root) {
   legacy_features<-list(L=c('g1','g2'))
   legacy<-wb_session_run_op(wb_session_new(),b,'scwbgeneprograms::addmodulescore',
     inputs=list(matrix='expression',features=legacy_features,pool=genes,nbin=2L,ctrl=1L,seed=7L,min_cells=1L))
-  stopifnot(length(legacy$run$outputs$module_scores$value)==4L,
-    all(is.finite(legacy$run$outputs$module_scores$value)),
-    max(abs(legacy$run$outputs$module_scores$value-c(7,-8,1,1)))<1e-14)
+  legacy_values<-getFromNamespace('.wb_family_materialize','scworkbench')(
+    legacy$session$staging_bundle,legacy$run$outputs$module_scores)$value
+  stopifnot(length(legacy_values)==4L, all(is.finite(legacy_values)),
+    max(abs(legacy_values-c(7,-8,1,1)))<1e-14)
   cell_expected<-list(uniform=uniform,weighted=weighted,membership=evidence,
     source=x,producer=w$run$run_id,scores_id=id)
   saveRDS(cell_expected,file.path(root,'cell_expected.rds'))

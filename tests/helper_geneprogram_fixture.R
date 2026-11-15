@@ -56,7 +56,11 @@ geneprogram_execute <- function(fixture, name, inputs, params = list()) {
   r <- wb_session_run_op(wb_session_new(), fixture$bundle, paste0("scwbgeneprograms::", name), inputs=c(inputs,params,list(min_cells=1L)))
   path <- getFromNamespace(".wb_pack_call_path", "scworkbench")(r$session$staging_bundle,r$run$run_id)
   ledger <- jsonlite::read_json(file.path(path,"invocation.json"))
-  result <- list(outputs=r$run$outputs, run=r$run, ledger=ledger)
+  outputs <- lapply(r$run$outputs, function(value) {
+    if (getFromNamespace(".wb_family_rectangular", "scworkbench")(value))
+      getFromNamespace(".wb_family_materialize", "scworkbench")(r$session$staging_bundle, value) else value
+  })
+  result <- list(outputs=outputs, run=r$run, ledger=ledger)
   invisible(wb_session_discard(r$session))
   result
 }
