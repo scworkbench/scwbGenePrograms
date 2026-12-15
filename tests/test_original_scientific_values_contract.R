@@ -8,6 +8,27 @@ test_geneprogram_original_twelve_scientific_values_contract <- function() {
     if('space' %in% names(inputs)) inputs$space <- f$space
     result <- geneprogram_execute(f,name,inputs,case$params)
     expected <- reference$expected[[name]][names(result$outputs)]
+    # The frozen oracle predates the move of provenance into bindings.
+    # Adapt only its schema. Keep every scientific value and type exact.
+    if (name %in% c("cell_vector_family_graph_smooth", "cell_vector_winners")) {
+      key <- if (name == "cell_vector_winners") "winners" else "smoothing_summary"
+      meta <- expected[[key]]$meta
+      meta[c("source_score_artifact_id", "source_signal_artifact_id",
+        "source_run_id", "source_snapshot_id")] <- NULL
+      meta$scworkbench_version <- as.character(utils::packageVersion("scworkbench"))
+      expected[[key]]$meta <- meta
+    }
+    if (name == "winner_cell_sets") {
+      manifest <- expected$manifest
+      removed <- c("source_winner_artifact_id", "source_score_artifact_id",
+        "source_run_id", "source_snapshot_id")
+      manifest$meta[removed] <- NULL
+      manifest$table[removed] <- NULL
+      cols <- manifest$table_storage$columns
+      keep <- !cols$names %in% removed
+      manifest$table_storage$columns <- lapply(cols, function(x) x[keep])
+      expected$manifest <- manifest
+    }
     stopifnot(identical(result$outputs,expected))
     if(name=='winner_cell_sets') stopifnot(identical(
       unclass(result$run$operation_pack_registry_requests[[1L]]$family),

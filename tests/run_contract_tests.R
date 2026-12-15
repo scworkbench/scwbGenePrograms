@@ -4,6 +4,19 @@ root <- if (length(file_arg)) normalizePath(file.path(dirname(file_arg), ".."),
   mustWork = TRUE) else normalizePath(getwd(), mustWork = TRUE)
 test_dir <- if (file.exists(file.path(root, "tests", "helper_geneprogram_fixture.R")))
   file.path(root, "tests") else root
+# The clean replay contract uses the shared synthetic producer from Trajectory.
+fixture <- Sys.getenv("SCWB_OUTPUT_PROVENANCE_FIXTURE", unset =
+  file.path(root, "..", "scwbTrajectory", "tests", "fixtures", "output-provenance"))
+if (!nzchar(system.file("scworkbench", "operation-pack.json",
+    package = "scwbOutputProvenanceFixture"))) {
+  if (!file.exists(file.path(fixture, "DESCRIPTION")))
+    stop("Set SCWB_OUTPUT_PROVENANCE_FIXTURE to scwbTrajectory/tests/fixtures/output-provenance")
+  lib <- tempfile("geneprogram-test-library-")
+  dir.create(lib)
+  stopifnot(system2(file.path(R.home("bin"), "R"), c("CMD", "INSTALL",
+    shQuote(paste0("--library=", lib)), shQuote(fixture))) == 0L)
+  .libPaths(c(lib, .libPaths()))
+}
 source(file.path(test_dir, "helper_geneprogram_fixture.R"), local = .GlobalEnv)
 files <- sort(list.files(test_dir, pattern = "^test_.*\\.R$", full.names = TRUE))
 for (file in files) source(file, local = .GlobalEnv)
