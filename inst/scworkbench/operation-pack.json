@@ -124,7 +124,7 @@
           {
             "name": "matrix",
             "label": "matrix",
-            "help": "Typed matrix input."
+            "help": "Feature-by-cell matrix identifier or compatible staged matrix reference."
           }
         ],
         "parameters": [
@@ -332,7 +332,7 @@
           {
             "name": "matrix",
             "label": "matrix",
-            "help": "Typed matrix input."
+            "help": "Feature-by-cell matrix identifier or compatible staged matrix reference."
           }
         ],
         "parameters": [
@@ -552,7 +552,7 @@
           {
             "name": "signal",
             "label": "signal",
-            "help": "Typed signal input."
+            "help": "Cell-aligned family of numeric scores. Each key identifies one signal to analyze."
           }
         ],
         "parameters": [
@@ -740,7 +740,7 @@
           {
             "name": "signal",
             "label": "signal",
-            "help": "Typed signal input."
+            "help": "Cell-aligned family of numeric scores. Each key identifies one signal to analyze."
           }
         ],
         "parameters": [
@@ -898,12 +898,12 @@
           {
             "name": "signal",
             "label": "signal",
-            "help": "Typed signal input."
+            "help": "Cell-aligned family of numeric scores. Each key identifies one signal to analyze."
           },
           {
             "name": "grouping",
             "label": "grouping",
-            "help": "Typed grouping input."
+            "help": "Categorical labels aligned by cell ID for comparing score quality across groups."
           }
         ],
         "parameters": [
@@ -1104,12 +1104,12 @@
           {
             "name": "signal",
             "label": "signal",
-            "help": "Typed signal input."
+            "help": "Cell-aligned family of numeric scores. Each key identifies one signal to analyze."
           },
           {
             "name": "space",
             "label": "space",
-            "help": "Typed space input."
+            "help": "Embedding with one coordinate row per eligible cell, indexed by cell ID."
           }
         ],
         "parameters": [
@@ -1292,7 +1292,7 @@
           {
             "name": "signal",
             "label": "signal",
-            "help": "Typed signal input."
+            "help": "Cell-aligned family of numeric scores. Each key identifies one signal to analyze."
           }
         ],
         "parameters": [
@@ -1435,7 +1435,7 @@
           {
             "name": "winners",
             "label": "winners",
-            "help": "Typed winners input."
+            "help": "Winner table containing cell identity, winning label and the pruning decision."
           }
         ],
         "parameters": [
@@ -1482,7 +1482,7 @@
           },
           {
             "name": "cell_set_family",
-            "description": "Atomic core-owned admission request for the complete winner-derived cell-set family."
+            "description": "Named cell collections grouped by retained winner label for downstream selection."
           }
         ]
       }
@@ -1606,7 +1606,7 @@
           {
             "name": "matrix",
             "label": "matrix",
-            "help": "Typed matrix input."
+            "help": "Feature-by-cell matrix identifier or compatible staged matrix reference."
           }
         ],
         "parameters": [
@@ -1792,12 +1792,12 @@
           {
             "name": "matrix",
             "label": "matrix",
-            "help": "Typed matrix input."
+            "help": "Feature-by-cell matrix identifier or compatible staged matrix reference."
           },
           {
             "name": "feature_table",
             "label": "Input feature table (e.g. DE/marker results)",
-            "help": "Typed feature_table input."
+            "help": "Feature-level differential expression results containing identifiers, adjusted P values and fold changes."
           }
         ],
         "parameters": [
@@ -2005,49 +2005,49 @@
           {
             "name": "matrix",
             "label": "matrix",
-            "help": "Typed matrix input."
+            "help": "Feature-by-cell matrix identifier or compatible staged matrix reference."
           },
           {
             "name": "weights",
             "label": "weights",
-            "help": "Typed obs_table input."
+            "help": "Optional table with one positive weight per set and feature pair. Matched weights are normalized within each set."
           }
         ],
         "parameters": [
           {
             "name": "features",
             "type": "list",
-            "help": "Fixed scoring parameter features."
+            "help": "Named list of feature ID vectors, one per score. Each set needs matched features."
           },
           {
             "name": "name",
             "type": "string",
-            "help": "Fixed scoring parameter name."
+            "help": "Prefix or label for identifying the resulting feature-set scores."
           },
           {
             "name": "missing_features_policy",
             "type": "choice",
-            "help": "Fixed scoring parameter missing_features_policy."
+            "help": "Drop absent features and score the matched subset, or stop on the first incomplete set."
           },
           {
             "name": "set_col",
             "type": "string",
-            "help": "Fixed scoring parameter set_col."
+            "help": "Column in the weight table identifying the corresponding named set."
           },
           {
             "name": "weight_feature_col",
             "type": "string",
-            "help": "Fixed scoring parameter weight_feature_col."
+            "help": "Column in the weight table identifying features within each set."
           },
           {
             "name": "weight_col",
             "type": "string",
-            "help": "Fixed scoring parameter weight_col."
+            "help": "Column containing the positive numeric contribution of each feature."
           },
           {
             "name": "chunk_size",
             "type": "int",
-            "help": "Fixed scoring parameter chunk_size."
+            "help": "Number of cells processed per block. Reduce this to use less working memory."
           }
         ],
         "outputs": [
@@ -2192,59 +2192,59 @@
           {
             "name": "contrasts",
             "label": "contrasts",
-            "help": "Typed obs_table input."
+            "help": "Long table with one numeric contrast per feature and observation pair."
           },
           {
             "name": "weights",
             "label": "weights",
-            "help": "Typed obs_table input."
+            "help": "Optional table with one positive weight per set and feature pair. Matched weights are normalized within each set."
           }
         ],
         "parameters": [
           {
             "name": "features",
             "type": "list",
-            "help": "Fixed scoring parameter features."
+            "help": "Named list of feature ID vectors, one per score. Each set needs matched features."
           },
           {
             "name": "name",
             "type": "string",
-            "help": "Fixed scoring parameter name."
+            "help": "Prefix or label for identifying the resulting feature-set scores."
           },
           {
             "name": "missing_features_policy",
             "type": "choice",
-            "help": "Fixed scoring parameter missing_features_policy."
+            "help": "Drop absent features and score the matched subset, or stop on the first incomplete set."
           },
           {
             "name": "set_col",
             "type": "string",
-            "help": "Fixed scoring parameter set_col."
+            "help": "Column in the weight table identifying the corresponding named set."
           },
           {
             "name": "weight_feature_col",
             "type": "string",
-            "help": "Fixed scoring parameter weight_feature_col."
+            "help": "Column in the weight table identifying features within each set."
           },
           {
             "name": "weight_col",
             "type": "string",
-            "help": "Fixed scoring parameter weight_col."
+            "help": "Column containing the positive numeric contribution of each feature."
           },
           {
             "name": "feature_col",
             "type": "string",
-            "help": "Fixed scoring parameter feature_col."
+            "help": "Column containing feature identifiers matching the matrix or loading rows."
           },
           {
             "name": "observation_col",
             "type": "string",
-            "help": "Fixed scoring parameter observation_col."
+            "help": "Column identifying which contrast or observation each value belongs to."
           },
           {
             "name": "value_col",
             "type": "string",
-            "help": "Fixed scoring parameter value_col."
+            "help": "Column containing the numeric feature difference for each observation."
           }
         ],
         "outputs": [

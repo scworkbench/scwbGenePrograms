@@ -102,3 +102,23 @@ staged and retained cases. Use `wb_operation_pack_registry_receipts()` and
 and score producers; labels copied from winner metadata are no longer used as
 provenance. Membership, selection rules, winner arithmetic and pruning are
 unchanged. Historical payloads and admission receipts are unchanged.
+
+## Executable operation examples
+
+* [programs.R](inst/examples/programs.R) — Compare scoring methods, inspect signal quality and derive cell sets from the winning labels.
+
+Each script creates a temporary bundle. The small datasets and computation
+budgets demonstrate the interfaces. Choose settings appropriate to the
+scientific question before analyzing real data.
+
+After installing the pack and its dependencies, run an example from the
+repository root in a fresh process.
+
+```sh
+Rscript --vanilla inst/examples/programs.R
+```
+
+The [operation index](inst/scworkbench/examples.tsv) links every operation
+to its installed example. With this pack active, use
+`wb$guide("scwbgeneprograms::addmodulescore")` in scwbClient to see the call template,
+argument guidance and installed script path.

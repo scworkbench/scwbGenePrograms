@@ -1,0 +1,13 @@
+operation	file	arguments
+scwbgeneprograms::addmodulescore	programs.R	-
+scwbgeneprograms::ucell	programs.R	-
+scwbgeneprograms::cell_vector_family_reduce	programs.R	-
+scwbgeneprograms::cell_vector_family_calibrate	programs.R	-
+scwbgeneprograms::cell_vector_family_qc	programs.R	-
+scwbgeneprograms::cell_vector_family_graph_smooth	programs.R	-
+scwbgeneprograms::cell_vector_winners	programs.R	-
+scwbgeneprograms::winner_cell_sets	programs.R	-
+scwbgeneprograms::feature_set_overlap_qc	programs.R	namespace
+scwbgeneprograms::pathway_enrich	programs.R	-
+scwbgeneprograms::fixed_feature_mean	programs.R	-
+scwbgeneprograms::fixed_feature_mean_table	programs.R	-
