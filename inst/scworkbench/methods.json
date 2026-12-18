@@ -23,7 +23,7 @@
     "computation": "CPU scoring on sparse matrix chunks with configured BiocParallel backend.",
     "reproducibility": "Preserve cell and key order, selected population and handling of missing observations.",
     "compatibility": "Scores reflect within-cell enrichment rather than absolute abundance.",
-    "limitations": "Missing genes, tied ranks and a small ranking universe affect scores.",
+    "limitations": "Unmatched genes, tied ranks and a small ranking universe affect scores.",
     "references": "Andreatta and Carmona, UCell (2021). UCell ScoreSignatures_UCell.",
     "capabilities": {
       "scoring": "ucell"
