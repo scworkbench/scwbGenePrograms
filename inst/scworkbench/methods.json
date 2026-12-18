@@ -1,0 +1,185 @@
+{
+  "scwbgeneprograms::addmodulescore": {
+    "purpose": "Seurat-style module scoring using matched control features by expression bin.",
+    "assumptions": "Use comparable expression values and a sufficiently broad control universe.",
+    "algorithm": "Bin features by average expression. For each module gene sample matched controls outside the module and deduplicate them.",
+    "definition": "Subtract mean control expression from mean matched module expression for each cell.",
+    "outputs": "module_scores — Per-cell module scores for one or more signatures.",
+    "computation": "CPU aggregation. Memory increases with selected cells and signal keys.",
+    "reproducibility": "Record the seed, expression bins, control count, feature universe and R sampling version.",
+    "compatibility": "This is a Seurat-style score. Control sampling and bin definitions can differ from Seurat.",
+    "limitations": "A small or restricted feature universe can leave a bin without controls.",
+    "references": "Seurat AddModuleScore method and R sample.",
+    "capabilities": {
+      "scoring": "matched_controls"
+    }
+  },
+  "scwbgeneprograms::ucell": {
+    "purpose": "Rank-based per-cell signature scoring using pack-owned chunking over canonical typed slices.",
+    "assumptions": "Provide named signatures with at least one matched feature each. Preserve the feature universe used for ranking.",
+    "algorithm": "Call UCell ScoreSignatures_UCell on cell blocks.",
+    "definition": "A rank-based Mann-Whitney signature score uses within-cell feature ranks truncated by max_rank. Inspect signature coverage with the scores.",
+    "outputs": "signature_scores — Per-cell UCell scores for one or more signatures. signature_summary — Per-signature scoring summary and feature-match diagnostics.",
+    "computation": "CPU scoring on sparse matrix chunks with configured BiocParallel backend.",
+    "reproducibility": "Preserve cell and key order, selected population and handling of missing observations.",
+    "compatibility": "Scores reflect within-cell enrichment rather than absolute abundance.",
+    "limitations": "Missing genes, tied ranks and a small ranking universe affect scores.",
+    "references": "Andreatta and Carmona, UCell (2021). UCell ScoreSignatures_UCell.",
+    "capabilities": {
+      "scoring": "ucell"
+    }
+  },
+  "scwbgeneprograms::cell_vector_family_reduce": {
+    "purpose": "Reduce a keyed signal family to labels and deterministic diagnostics.",
+    "assumptions": "Signals must be comparable across keys for the same cells.",
+    "algorithm": "Order finite signals per cell and apply the tie, score and margin rules.",
+    "definition": "Margin is the largest score minus the second largest. Ties within tolerance can abstain or resolve by ordered key.",
+    "outputs": "label — Per-cell categorical labels after reducing the signal family. top_score — Winning score for each cell. runner_up_score — Second-best score for each cell. score_margin — Winning minus runner-up score for each cell. abstain_reason — Per-cell abstention reason (`none`, `tie`, `min_score`, `min_margin`). decision_table — Per-cell reduction diagnostics including label, scores, margin, and abstention reason. label_summary — Per-label counts and score summaries after reduction.",
+    "computation": "CPU aggregation. Memory increases with selected cells and signal keys.",
+    "reproducibility": "Preserve cell and key order, selected population and handling of missing observations.",
+    "compatibility": "Use the label vector with its abstention reasons. A single finite score has no finite runner-up margin.",
+    "limitations": "A small margin is descriptive and has no probability calibration.",
+    "references": "R stats summaries and the installed scwbGenePrograms worked example.",
+    "capabilities": {
+      "transformation": "argmax"
+    }
+  },
+  "scwbgeneprograms::cell_vector_family_calibrate": {
+    "purpose": "Calibrate each selected signal key independently.",
+    "assumptions": "Choose the cell population on which to calibrate each key.",
+    "algorithm": "Independently transform finite entries by percentile, z score or robust scaling.",
+    "definition": "Percentiles use (rank minus one) divided by (n minus one), or one for a singleton. Robust scaling uses median and unscaled MAD. Invalid or zero scale falls back to one.",
+    "outputs": "calibrated_signal — Calibrated per-cell values for each key in the signal family. calibration_summary — Per-key calibration statistics for raw and calibrated values.",
+    "computation": "CPU aggregation. Memory increases with selected cells and signal keys.",
+    "reproducibility": "Preserve cell and key order, selected population and handling of missing observations.",
+    "compatibility": "Scores refer to the current population. Refitting on another subset can shift all values.",
+    "limitations": "Rank scaling discards absolute differences and depends on tie policy.",
+    "references": "R stats summaries and the installed scwbGenePrograms worked example.",
+    "capabilities": {
+      "transformation": "calibration"
+    }
+  },
+  "scwbgeneprograms::cell_vector_family_qc": {
+    "purpose": "Compute per-key, pairwise, and optional grouped diagnostics.",
+    "assumptions": "Keys must address a common cell axis. Groups should be meaningful partitions of those cells.",
+    "algorithm": "Summarize finite values by key and optionally by group. Compare pairs on their finite overlap.",
+    "definition": "Pairwise Pearson or Spearman coefficients use jointly observed cells. Check overlap counts and constant signals.",
+    "outputs": "key_summary — Per-key QC summaries including score distribution, finite coverage, and winner frequencies. pairwise_summary — Pairwise key relationships including overlap counts and correlations. group_summary — Per-group per-key QC summaries when an optional grouping vector is supplied.",
+    "computation": "CPU pairwise comparisons grow quadratically with key count.",
+    "reproducibility": "Preserve cell and key order, selected population and handling of missing observations.",
+    "compatibility": "Use these summaries to diagnose missingness and redundant signals before selecting a label.",
+    "limitations": "Differences in pairwise coverage can invalidate direct comparisons.",
+    "references": "R stats summaries and the installed scwbGenePrograms worked example.",
+    "capabilities": {
+      "transformation": "signal_diagnostics"
+    }
+  },
+  "scwbgeneprograms::cell_vector_family_graph_smooth": {
+    "purpose": "Smooth signal keys over nearest-neighbor geometry with authenticated source ancestry.",
+    "assumptions": "Provide aligned signals and space coordinates whose proximity has a scientific interpretation.",
+    "algorithm": "Find neighbours in selected space dimensions and blend each score with the neighbour mean.",
+    "definition": "Smoothed value equals alpha times the original plus (1 minus alpha) times the neighbour mean, subject to the missing-value policy.",
+    "outputs": "smoothed_signal — Geometry-smoothed per-cell values for each selected key. smoothing_summary — Per-key smoothing diagnostics and parameter echo.",
+    "computation": "CPU aggregation. Memory increases with selected cells and signal keys.",
+    "reproducibility": "Preserve cell and key order, selected population and handling of missing observations.",
+    "compatibility": "The geometry comes from the chosen space. This call computes its own neighbourhood.",
+    "limitations": "Smoothing may obscure rare states or propagate technical effects.",
+    "references": "R stats summaries and the installed scwbGenePrograms worked example.",
+    "capabilities": {
+      "transformation": "neighbor_smoothing"
+    }
+  },
+  "scwbgeneprograms::cell_vector_winners": {
+    "purpose": "Assign deterministic winners and pruning diagnostics from a signal family.",
+    "assumptions": "Each key is a candidate label on a comparable scale.",
+    "algorithm": "Identify the largest score and runner-up, then prune by how many cells selected each winner.",
+    "definition": "Confidence equals score margin times the winning key percentile, using maximum tied rank divided by cell count.",
+    "outputs": "winners — Per-cell winner, runner-up, confidence, and pruning table.",
+    "computation": "CPU aggregation. Memory increases with selected cells and signal keys.",
+    "reproducibility": "Preserve cell and key order, selected population and handling of missing observations.",
+    "compatibility": "Use the pruned winner column to honor min_winners. Inspect tied and unassigned cells.",
+    "limitations": "Pruning can remove rare populations. The confidence score is not a posterior probability.",
+    "references": "R stats summaries and the installed scwbGenePrograms worked example.",
+    "capabilities": {
+      "transformation": "winner_selection"
+    }
+  },
+  "scwbgeneprograms::winner_cell_sets": {
+    "purpose": "Request atomic core-owned admission of the complete winner-derived cell-set family.",
+    "assumptions": "Use the matching winner table and cell axis.",
+    "algorithm": "Request core registration of the complete family of winner-derived sets.",
+    "definition": "Each admitted set groups cells sharing the designated winning label. Inspect the manifest for actual set names and coverage.",
+    "outputs": "manifest — One row per registered winner cell set. cell_set_family — Named cell collections grouped by retained winner label for downstream selection.",
+    "computation": "CPU aggregation. Memory increases with selected cells and signal keys.",
+    "reproducibility": "Preserve cell and key order, selected population and handling of missing observations.",
+    "compatibility": "Use the admitted sets as cell selections in later operations.",
+    "limitations": "Pruned or unassigned cells may not appear in the resulting sets.",
+    "references": "R stats summaries and the installed scwbGenePrograms worked example.",
+    "capabilities": {
+      "transformation": "cell_set_admission"
+    }
+  },
+  "scwbgeneprograms::feature_set_overlap_qc": {
+    "purpose": "Screen authenticated feature-set-registry entries against a matrix universe.",
+    "assumptions": "Use an authenticated namespace with identifiers comparable to the matrix feature registry.",
+    "algorithm": "Intersect each feature set with the matrix universe and flag insufficient matches.",
+    "definition": "Coverage is the number of mapped members divided by raw set size, with zero for empty sets.",
+    "outputs": "overlap_qc — One row per feature set with raw, mapped, detected counts and include/exclude status. namespace_summary — Namespace-level count and overlap summaries.",
+    "computation": "CPU aggregation. Memory increases with selected cells and signal keys.",
+    "reproducibility": "Preserve cell and key order, selected population and handling of missing observations.",
+    "compatibility": "Presence in the registry measures identifier coverage, independent of expression in a given cell.",
+    "limitations": "Low coverage may indicate a species or identifier mismatch.",
+    "references": "R stats summaries and the installed scwbGenePrograms worked example.",
+    "capabilities": {
+      "transformation": "feature_overlap"
+    }
+  },
+  "scwbgeneprograms::pathway_enrich": {
+    "purpose": "Hypergeometric enrichment against an authenticated feature-set namespace snapshot.",
+    "assumptions": "Provide a query list and a feature universe matching the tested gene selection process.",
+    "algorithm": "Intersect unique query and pathway members with the matrix universe. Apply an upper-tail hypergeometric test.",
+    "definition": "For overlap k compute P(X >= k), assigning one at zero. Adjust across included sets with p.adjust. The ratio is query overlap fraction divided by pathway prevalence.",
+    "outputs": "pathways — Pathway enrichment statistics for one namespace.",
+    "computation": "CPU aggregation. Memory increases with selected cells and signal keys.",
+    "reproducibility": "Preserve cell and key order, selected population and handling of missing observations.",
+    "compatibility": "This test uses membership only. Use a preranked method when rank magnitude matters.",
+    "limitations": "Overlapping sets give dependent tests and selection bias may invalidate the null.",
+    "references": "R stats phyper and p.adjust.",
+    "capabilities": {
+      "test": "hypergeometric",
+      "alternative": "greater"
+    }
+  },
+  "scwbgeneprograms::fixed_feature_mean": {
+    "purpose": "Fixed positive weighted means with matched-weight normalization, no sampled controls or learned calibration.",
+    "assumptions": "Use unique named feature sets and finite positive weights. Supply a matrix and selected cells.",
+    "algorithm": "Match the requested features and renormalize weights over matched members.",
+    "definition": "For each program sum weight times value and divide by the sum of matched weights. Inspect the membership evidence for omitted members.",
+    "outputs": "scores — Fixed weighted mean scores. membership — Matched/missing membership and raw/effective weights.",
+    "computation": "CPU aggregation. Memory increases with selected cells and signal keys.",
+    "reproducibility": "Preserve cell and key order, selected population and handling of missing observations.",
+    "compatibility": "The input scale is preserved. No controls are sampled and no parameters are fitted.",
+    "limitations": "Programs with different matched members estimate different quantities even with the same requested signature.",
+    "references": "R stats summaries and the installed scwbGenePrograms worked example.",
+    "capabilities": {
+      "scoring": "weighted_mean",
+      "input_kind": "matrix"
+    }
+  },
+  "scwbgeneprograms::fixed_feature_mean_table": {
+    "purpose": "Fixed positive weighted means with matched-weight normalization, no sampled controls or learned calibration.",
+    "assumptions": "Use unique named feature sets and finite positive weights. Supply an aligned feature table and numeric value column.",
+    "algorithm": "Match the requested features and renormalize weights over matched members.",
+    "definition": "For each program sum weight times value and divide by the sum of matched weights. Inspect the membership evidence for omitted members.",
+    "outputs": "scores — Fixed weighted mean scores. membership — Matched/missing membership and raw/effective weights.",
+    "computation": "CPU aggregation. Memory increases with selected cells and signal keys.",
+    "reproducibility": "Preserve cell and key order, selected population and handling of missing observations.",
+    "compatibility": "The input scale is preserved. No controls are sampled and no parameters are fitted.",
+    "limitations": "Programs with different matched members estimate different quantities even with the same requested signature.",
+    "references": "R stats summaries and the installed scwbGenePrograms worked example.",
+    "capabilities": {
+      "scoring": "weighted_mean",
+      "input_kind": "feature_table"
+    }
+  }
+}
