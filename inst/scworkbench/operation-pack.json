@@ -470,7 +470,8 @@
         {
           "name": "signal",
           "kind": "cell_vector_family",
-          "participation": "selected"
+          "participation": "selected",
+          "vector_contract": {"role": "any", "value_kinds": ["continuous"]}
         }
       ],
       "outputs": [
@@ -706,7 +707,8 @@
         {
           "name": "signal",
           "kind": "cell_vector_family",
-          "participation": "selected"
+          "participation": "selected",
+          "vector_contract": {"role": "any", "value_kinds": ["continuous"]}
         }
       ],
       "outputs": [
@@ -856,13 +858,15 @@
         {
           "name": "signal",
           "kind": "cell_vector_family",
-          "participation": "selected"
+          "participation": "selected",
+          "vector_contract": {"role": "any", "value_kinds": ["continuous"]}
         },
         {
           "name": "grouping",
           "kind": "cell_vector",
           "participation": "selected",
-          "required": false
+          "required": false,
+          "vector_contract": {"role": "any", "value_kinds": ["categorical"]}
         }
       ],
       "outputs": [
@@ -1065,7 +1069,8 @@
         {
           "name": "signal",
           "kind": "cell_vector_family",
-          "participation": "selected"
+          "participation": "selected",
+          "vector_contract": {"role": "any", "value_kinds": ["continuous"]}
         },
         {
           "name": "space",
@@ -1274,7 +1279,8 @@
         {
           "name": "signal",
           "kind": "cell_vector_family",
-          "participation": "selected"
+          "participation": "selected",
+          "vector_contract": {"role": "any", "value_kinds": ["continuous"]}
         }
       ],
       "outputs": [
