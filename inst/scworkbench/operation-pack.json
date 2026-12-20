@@ -1413,6 +1413,12 @@
       "inputs": [
         {
           "name": "winners",
+          "table_contract": {
+            "type": "cell_vector_winners",
+            "columns": {
+              "cell_id": "character"
+            }
+          },
           "kind": "obs_table",
           "participation": "reference"
         }
