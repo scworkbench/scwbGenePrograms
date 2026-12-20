@@ -129,9 +129,13 @@
         ],
         "parameters": [
           {
+            "scientific": {
+              "role": "feature_groups",
+              "scope": "matrix"
+            },
             "name": "features",
             "type": "list",
-            "help": "Module feature IDs: character vector or list of vectors."
+            "help": "Supply a flat character vector for one manual selection or a named list of feature ID vectors for signatures. Membership and matches are recorded without registering sets."
           },
           {
             "name": "pool",
@@ -337,9 +341,13 @@
         ],
         "parameters": [
           {
+            "scientific": {
+              "role": "feature_groups",
+              "scope": "matrix"
+            },
             "name": "features",
             "type": "list",
-            "help": "Signature feature IDs: character vector or list of vectors."
+            "help": "Supply a flat character vector for one manual selection or a named list of feature ID vectors for signatures. Membership and matches are recorded without registering sets."
           },
           {
             "name": "name",
@@ -2015,9 +2023,14 @@
         ],
         "parameters": [
           {
+            "scientific": {
+              "role": "feature_groups",
+              "scope": "matrix",
+              "weights_input": "weights"
+            },
             "name": "features",
             "type": "list",
-            "help": "Named list of feature ID vectors, one per score. Each set needs matched features."
+            "help": "Supply a flat character vector for one manual selection or a named list of feature ID vectors for signatures. Membership and matches are recorded without registering sets."
           },
           {
             "name": "name",
@@ -2202,9 +2215,15 @@
         ],
         "parameters": [
           {
+            "scientific": {
+              "role": "feature_groups",
+              "scope": "contrasts",
+              "column_parameter": "feature_col",
+              "weights_input": "weights"
+            },
             "name": "features",
             "type": "list",
-            "help": "Named list of feature ID vectors, one per score. Each set needs matched features."
+            "help": "Supply a flat character vector for one manual selection or a named list of feature ID vectors for signatures. Membership and matches are recorded without registering sets."
           },
           {
             "name": "name",
