@@ -29,6 +29,20 @@ test_geneprogram_original_twelve_scientific_values_contract <- function() {
       manifest$table_storage$columns <- lapply(cols, function(x) x[keep])
       expected$manifest <- manifest
     }
+    if (name == "cell_vector_family_reduce") {
+      # The frozen table holds exact doubles. Its companion vectors predate
+      # round-trip serialization and rounded some of these same values.
+      frozen <- expected$decision_table$table
+      for (key in c("top_score", "runner_up_score", "score_margin")) {
+        prior <- expected[[key]]$value
+        exact <- frozen[[key]]
+        stopifnot(identical(expected[[key]]$cell_id, frozen$cell_id),
+          identical(prior, as.character(exact)),
+          identical(as.numeric(result$outputs[[key]]$value), exact))
+        changed <- as.numeric(prior) != exact
+        expected[[key]]$value[changed] <- sprintf("%.17g", exact[changed])
+      }
+    }
     stopifnot(identical(result$outputs,expected))
     if(name=='winner_cell_sets') stopifnot(identical(
       unclass(result$run$operation_pack_registry_requests[[1L]]$family),
