@@ -387,7 +387,79 @@
           },
           {
             "name": "signature_summary",
-            "description": "Per-signature scoring summary and feature-match diagnostics."
+            "description": "Per-signature scoring summary and feature-match diagnostics.",
+            "columns": [
+              {
+                "name": "entity_id",
+                "type": "character",
+                "description": "Signature key identifying this row."
+              },
+              {
+                "name": "signature",
+                "type": "character",
+                "description": "Signature name used in the score family."
+              },
+              {
+                "name": "n_features_input",
+                "type": "integer",
+                "description": "Number of requested signature features."
+              },
+              {
+                "name": "n_features_matched",
+                "type": "integer",
+                "description": "Requested features present in the matrix."
+              },
+              {
+                "name": "n_features_missing",
+                "type": "integer",
+                "description": "Requested features absent from the matrix."
+              },
+              {
+                "name": "matched_features",
+                "type": "character",
+                "description": "Semicolon-separated matched feature IDs."
+              },
+              {
+                "name": "missing_features",
+                "type": "character",
+                "description": "Semicolon-separated missing feature IDs."
+              },
+              {
+                "name": "score_min",
+                "type": "double",
+                "description": "Minimum of UCell scores across cells."
+              },
+              {
+                "name": "score_q25",
+                "type": "double",
+                "description": "First quartile of UCell scores across cells."
+              },
+              {
+                "name": "score_median",
+                "type": "double",
+                "description": "Median of UCell scores across cells."
+              },
+              {
+                "name": "score_mean",
+                "type": "double",
+                "description": "Arithmetic mean of UCell scores across cells."
+              },
+              {
+                "name": "score_q75",
+                "type": "double",
+                "description": "Third quartile of UCell scores across cells."
+              },
+              {
+                "name": "score_max",
+                "type": "double",
+                "description": "Maximum of UCell scores across cells."
+              },
+              {
+                "name": "n_cells",
+                "type": "integer",
+                "description": "Number of cells evaluated."
+              }
+            ]
           }
         ]
       }
@@ -624,11 +696,75 @@
           },
           {
             "name": "decision_table",
-            "description": "Per-cell reduction diagnostics including label, scores, margin, and abstention reason."
+            "description": "Per-cell reduction diagnostics including label, scores, margin, and abstention reason.",
+            "columns": [
+              {
+                "name": "cell_id",
+                "type": "character",
+                "description": "Cell identifier on the effective cell axis."
+              },
+              {
+                "name": "label",
+                "type": "character",
+                "description": "Selected key or the configured unknown label."
+              },
+              {
+                "name": "top_score",
+                "type": "double",
+                "description": "Highest finite score in the cell."
+              },
+              {
+                "name": "runner_up_score",
+                "type": "double",
+                "description": "Second highest finite score, or NA if fewer than two are finite."
+              },
+              {
+                "name": "score_margin",
+                "type": "double",
+                "description": "Top score minus runner-up score."
+              },
+              {
+                "name": "abstain_reason",
+                "type": "character",
+                "description": "Tie or threshold rule that blocked selection, or none if no rule fired."
+              }
+            ]
           },
           {
             "name": "label_summary",
-            "description": "Per-label counts and score summaries after reduction."
+            "description": "Per-label counts and score summaries after reduction.",
+            "columns": [
+              {
+                "name": "label",
+                "type": "character",
+                "description": "Selected key or the configured unknown label."
+              },
+              {
+                "name": "n_cells",
+                "type": "integer",
+                "description": "Cells assigned this label."
+              },
+              {
+                "name": "pct_cells",
+                "type": "double",
+                "description": "Fraction of all evaluated cells assigned this label."
+              },
+              {
+                "name": "mean_top_score",
+                "type": "double",
+                "description": "Mean available top score for this label."
+              },
+              {
+                "name": "mean_margin",
+                "type": "double",
+                "description": "Mean available score margin for this label."
+              },
+              {
+                "name": "n_abstained",
+                "type": "integer",
+                "description": "Cells with a recorded tie or threshold failure."
+              }
+            ]
           }
         ]
       }
@@ -792,7 +928,99 @@
           },
           {
             "name": "calibration_summary",
-            "description": "Per-key calibration statistics for raw and calibrated values."
+            "description": "Per-key calibration statistics for raw and calibrated values.",
+            "columns": [
+              {
+                "name": "entity_id",
+                "type": "character",
+                "description": "Signal key identifying this row."
+              },
+              {
+                "name": "key",
+                "type": "character",
+                "description": "Signal family member name."
+              },
+              {
+                "name": "n_cells",
+                "type": "integer",
+                "description": "Number of cells evaluated."
+              },
+              {
+                "name": "n_finite",
+                "type": "integer",
+                "description": "Cells with a finite input score."
+              },
+              {
+                "name": "raw_min",
+                "type": "double",
+                "description": "Minimum of raw scores."
+              },
+              {
+                "name": "raw_q25",
+                "type": "double",
+                "description": "First quartile of raw scores."
+              },
+              {
+                "name": "raw_median",
+                "type": "double",
+                "description": "Median of raw scores."
+              },
+              {
+                "name": "raw_mean",
+                "type": "double",
+                "description": "Arithmetic mean of raw scores."
+              },
+              {
+                "name": "raw_q75",
+                "type": "double",
+                "description": "Third quartile of raw scores."
+              },
+              {
+                "name": "raw_max",
+                "type": "double",
+                "description": "Maximum of raw scores."
+              },
+              {
+                "name": "calibrated_min",
+                "type": "double",
+                "description": "Minimum of calibrated scores."
+              },
+              {
+                "name": "calibrated_q25",
+                "type": "double",
+                "description": "First quartile of calibrated scores."
+              },
+              {
+                "name": "calibrated_median",
+                "type": "double",
+                "description": "Median of calibrated scores."
+              },
+              {
+                "name": "calibrated_mean",
+                "type": "double",
+                "description": "Arithmetic mean of calibrated scores."
+              },
+              {
+                "name": "calibrated_q75",
+                "type": "double",
+                "description": "Third quartile of calibrated scores."
+              },
+              {
+                "name": "calibrated_max",
+                "type": "double",
+                "description": "Maximum of calibrated scores."
+              },
+              {
+                "name": "calibration_center",
+                "type": "double",
+                "description": "Center used to calibrate this key."
+              },
+              {
+                "name": "calibration_scale",
+                "type": "double",
+                "description": "Scale used to calibrate this key."
+              }
+            ]
           }
         ]
       }
@@ -938,15 +1166,211 @@
         "outputs": [
           {
             "name": "key_summary",
-            "description": "Per-key QC summaries including score distribution, finite coverage, and winner frequencies."
+            "description": "Per-key QC summaries including score distribution, finite coverage, and winner frequencies.",
+            "columns": [
+              {
+                "name": "entity_id",
+                "type": "character",
+                "description": "Signal key identifying this row."
+              },
+              {
+                "name": "key",
+                "type": "character",
+                "description": "Signal family member name."
+              },
+              {
+                "name": "n_cells_total",
+                "type": "integer",
+                "description": "Cells evaluated across all groups."
+              },
+              {
+                "name": "n_finite",
+                "type": "integer",
+                "description": "Cells with finite scores for this key."
+              },
+              {
+                "name": "pct_finite",
+                "type": "double",
+                "description": "Fraction of evaluated cells with finite scores."
+              },
+              {
+                "name": "score_min",
+                "type": "double",
+                "description": "Minimum of finite scores for this key."
+              },
+              {
+                "name": "score_q25",
+                "type": "double",
+                "description": "First quartile of finite scores for this key."
+              },
+              {
+                "name": "score_median",
+                "type": "double",
+                "description": "Median of finite scores for this key."
+              },
+              {
+                "name": "score_mean",
+                "type": "double",
+                "description": "Arithmetic mean of finite scores for this key."
+              },
+              {
+                "name": "score_q75",
+                "type": "double",
+                "description": "Third quartile of finite scores for this key."
+              },
+              {
+                "name": "score_max",
+                "type": "double",
+                "description": "Maximum of finite scores for this key."
+              },
+              {
+                "name": "score_sd",
+                "type": "double",
+                "description": "Sample standard deviation of finite scores."
+              },
+              {
+                "name": "dynamic_range",
+                "type": "double",
+                "description": "Largest minus smallest finite score."
+              },
+              {
+                "name": "top1_count",
+                "type": "integer",
+                "description": "Cells where this key alone attained the top score within tolerance."
+              },
+              {
+                "name": "top1_pct",
+                "type": "double",
+                "description": "Fraction of cells where this key was the sole winner."
+              },
+              {
+                "name": "tied_top_count",
+                "type": "integer",
+                "description": "Cells where this key shared the top score within tolerance."
+              }
+            ]
           },
           {
             "name": "pairwise_summary",
-            "description": "Pairwise key relationships including overlap counts and correlations."
+            "description": "Pairwise key relationships including overlap counts and correlations.",
+            "columns": [
+              {
+                "name": "key_a",
+                "type": "character",
+                "description": "First signal key in the pair."
+              },
+              {
+                "name": "key_b",
+                "type": "character",
+                "description": "Second signal key in the pair."
+              },
+              {
+                "name": "n_overlap",
+                "type": "integer",
+                "description": "Cells with finite scores for both keys."
+              },
+              {
+                "name": "pearson_cor",
+                "type": "double",
+                "description": "Pearson correlation on overlapping cells, NA if omitted or undefined."
+              },
+              {
+                "name": "spearman_cor",
+                "type": "double",
+                "description": "Spearman rank correlation on overlapping cells, NA if omitted or undefined."
+              }
+            ]
           },
           {
             "name": "group_summary",
-            "description": "Per-group per-key QC summaries when an optional grouping vector is supplied."
+            "description": "Per-group per-key QC summaries when an optional grouping vector is supplied.",
+            "columns": [
+              {
+                "name": "entity_id",
+                "type": "character",
+                "description": "Group ID and signal key joined by two colons."
+              },
+              {
+                "name": "group_id",
+                "type": "character",
+                "description": "Grouping vector value."
+              },
+              {
+                "name": "key",
+                "type": "character",
+                "description": "Signal family member name."
+              },
+              {
+                "name": "n_cells_group",
+                "type": "integer",
+                "description": "Cells evaluated within this group."
+              },
+              {
+                "name": "n_finite",
+                "type": "integer",
+                "description": "Cells with finite scores for this key."
+              },
+              {
+                "name": "pct_finite",
+                "type": "double",
+                "description": "Fraction of evaluated cells with finite scores."
+              },
+              {
+                "name": "score_min",
+                "type": "double",
+                "description": "Minimum of finite scores for this key."
+              },
+              {
+                "name": "score_q25",
+                "type": "double",
+                "description": "First quartile of finite scores for this key."
+              },
+              {
+                "name": "score_median",
+                "type": "double",
+                "description": "Median of finite scores for this key."
+              },
+              {
+                "name": "score_mean",
+                "type": "double",
+                "description": "Arithmetic mean of finite scores for this key."
+              },
+              {
+                "name": "score_q75",
+                "type": "double",
+                "description": "Third quartile of finite scores for this key."
+              },
+              {
+                "name": "score_max",
+                "type": "double",
+                "description": "Maximum of finite scores for this key."
+              },
+              {
+                "name": "score_sd",
+                "type": "double",
+                "description": "Sample standard deviation of finite scores."
+              },
+              {
+                "name": "dynamic_range",
+                "type": "double",
+                "description": "Largest minus smallest finite score."
+              },
+              {
+                "name": "top1_count",
+                "type": "integer",
+                "description": "Cells where this key alone attained the top score within tolerance."
+              },
+              {
+                "name": "top1_pct",
+                "type": "double",
+                "description": "Fraction of cells where this key was the sole winner."
+              },
+              {
+                "name": "tied_top_count",
+                "type": "integer",
+                "description": "Cells where this key shared the top score within tolerance."
+              }
+            ]
           }
         ]
       }
@@ -1189,7 +1613,74 @@
           },
           {
             "name": "smoothing_summary",
-            "description": "Per-key smoothing diagnostics and parameter echo."
+            "description": "Per-key smoothing diagnostics and parameter echo.",
+            "columns": [
+              {
+                "name": "key",
+                "type": "character",
+                "description": "Signal family member name."
+              },
+              {
+                "name": "n_cells",
+                "type": "integer",
+                "description": "Number of cells evaluated."
+              },
+              {
+                "name": "n_cells_smoothed",
+                "type": "integer",
+                "description": "Cells with finite output scores."
+              },
+              {
+                "name": "n_missing_before",
+                "type": "integer",
+                "description": "Cells lacking a finite input score."
+              },
+              {
+                "name": "n_missing_after",
+                "type": "integer",
+                "description": "Cells lacking a finite output score."
+              },
+              {
+                "name": "raw_mean",
+                "type": "double",
+                "description": "Mean input score."
+              },
+              {
+                "name": "smoothed_mean",
+                "type": "double",
+                "description": "Mean output score."
+              },
+              {
+                "name": "raw_sd",
+                "type": "double",
+                "description": "Sample standard deviation before smoothing."
+              },
+              {
+                "name": "smoothed_sd",
+                "type": "double",
+                "description": "Sample standard deviation after smoothing."
+              },
+              {
+                "name": "avg_neighbor_count",
+                "type": "double",
+                "description": "Mean neighbor count across cells."
+              },
+              {
+                "name": "k",
+                "type": "integer",
+                "description": "Neighbor count used for the search."
+              },
+              {
+                "name": "alpha",
+                "type": "double",
+                "description": "Weight on the original cell score in the blend."
+              },
+              {
+                "name": "smoothing_method",
+                "type": "character",
+                "description": "Algorithm used to combine cell and neighbor scores."
+              }
+            ]
           }
         ]
       },
@@ -1344,7 +1835,89 @@
         "outputs": [
           {
             "name": "winners",
-            "description": "Per-cell winner, runner-up, confidence, and pruning table."
+            "description": "Per-cell winner, runner-up, confidence, and pruning table.",
+            "columns": [
+              {
+                "name": "cell_id",
+                "type": "character",
+                "description": "Cell identifier on the effective cell axis."
+              },
+              {
+                "name": "winner",
+                "type": "character",
+                "description": "Highest-scoring key after tie handling, empty without finite scores."
+              },
+              {
+                "name": "winner_score",
+                "type": "double",
+                "description": "Score of the winning key."
+              },
+              {
+                "name": "runner_up",
+                "type": "character",
+                "description": "Second key in descending score order, repeating the key for a single-key family."
+              },
+              {
+                "name": "runner_up_score",
+                "type": "double",
+                "description": "Score at the runner-up position."
+              },
+              {
+                "name": "margin",
+                "type": "double",
+                "description": "Winner score minus runner-up score."
+              },
+              {
+                "name": "winner_percentile",
+                "type": "double",
+                "description": "Maximum tied rank of the winning score within its key divided by cell count."
+              },
+              {
+                "name": "confidence_score",
+                "type": "double",
+                "description": "Margin multiplied by winner percentile."
+              },
+              {
+                "name": "confidence_rank_low",
+                "type": "integer",
+                "description": "Last position among ties in descending confidence order."
+              },
+              {
+                "name": "confidence_rank_high",
+                "type": "integer",
+                "description": "First position among ties in descending confidence order."
+              },
+              {
+                "name": "tie_count",
+                "type": "integer",
+                "description": "Keys exactly matching the winning score."
+              },
+              {
+                "name": "winner_count",
+                "type": "integer",
+                "description": "Cells won by this key before pruning."
+              },
+              {
+                "name": "passes_pruning",
+                "type": "logical",
+                "description": "Whether winner count reaches the minimum."
+              },
+              {
+                "name": "pruning_status",
+                "type": "character",
+                "description": "Outcome of pruning or absence of finite scores."
+              },
+              {
+                "name": "pruned_winner",
+                "type": "character",
+                "description": "Winning key after pruning, empty if dropped."
+              },
+              {
+                "name": "pruned_cell_set",
+                "type": "character",
+                "description": "Proposed winner set name, empty if dropped."
+              }
+            ]
           }
         ]
       }
@@ -1498,7 +2071,29 @@
         "outputs": [
           {
             "name": "manifest",
-            "description": "One row per registered winner cell set."
+            "description": "One row per registered winner cell set.",
+            "columns": [
+              {
+                "name": "cell_set",
+                "type": "character",
+                "description": "Registered cell set name."
+              },
+              {
+                "name": "winner",
+                "type": "character",
+                "description": "Winning key defining membership."
+              },
+              {
+                "name": "n_cells",
+                "type": "integer",
+                "description": "Cells included in the set."
+              },
+              {
+                "name": "selection_rule",
+                "type": "character",
+                "description": "Condition applied to the winner and pruning columns."
+              }
+            ]
           },
           {
             "name": "cell_set_family",
@@ -1669,11 +2264,140 @@
         "outputs": [
           {
             "name": "overlap_qc",
-            "description": "One row per feature set with raw, mapped, detected counts and include/exclude status."
+            "description": "One row per feature set with raw, mapped, detected counts and include/exclude status.",
+            "columns": [
+              {
+                "name": "namespace",
+                "type": "character",
+                "description": "Registry namespace for feature sets."
+              },
+              {
+                "name": "feature_set",
+                "type": "character",
+                "description": "Registered feature set name."
+              },
+              {
+                "name": "set_name",
+                "type": "character",
+                "description": "Alias of the registered feature set name."
+              },
+              {
+                "name": "matrix_id",
+                "type": "character",
+                "description": "Matrix defining the feature universe."
+              },
+              {
+                "name": "n_genes_raw",
+                "type": "integer",
+                "description": "Original gene count from the recipe, falling back to the registered count."
+              },
+              {
+                "name": "n_genes_mapped_to_bundle",
+                "type": "integer",
+                "description": "Registered feature count."
+              },
+              {
+                "name": "n_genes_detected_in_matrix",
+                "type": "integer",
+                "description": "Distinct registered members in the matrix universe."
+              },
+              {
+                "name": "detected_fraction",
+                "type": "double",
+                "description": "Detected count divided by raw count, zero for an empty source."
+              },
+              {
+                "name": "screening_status",
+                "type": "character",
+                "description": "Include or exclude decision after filtering and deduplication."
+              },
+              {
+                "name": "reason",
+                "type": "character",
+                "description": "Semicolon-separated exclusion reasons or ok."
+              },
+              {
+                "name": "source_id",
+                "type": "character",
+                "description": "Source identifier from the registry."
+              },
+              {
+                "name": "source_version",
+                "type": "character",
+                "description": "Source version from the registry."
+              },
+              {
+                "name": "duplicate_signature",
+                "type": "logical",
+                "description": "Whether another set has identical detected members when deduplication is enabled."
+              },
+              {
+                "name": "duplicate_group",
+                "type": "integer",
+                "description": "Index of the detected membership pattern, or row number without deduplication."
+              }
+            ]
           },
           {
             "name": "namespace_summary",
-            "description": "Namespace-level count and overlap summaries."
+            "description": "Namespace-level count and overlap summaries.",
+            "columns": [
+              {
+                "name": "namespace",
+                "type": "character",
+                "description": "Registry namespace for feature sets."
+              },
+              {
+                "name": "matrix_id",
+                "type": "character",
+                "description": "Matrix defining the feature universe."
+              },
+              {
+                "name": "n_sets",
+                "type": "integer",
+                "description": "Sets evaluated in this namespace."
+              },
+              {
+                "name": "n_include",
+                "type": "integer",
+                "description": "Sets passing all filters."
+              },
+              {
+                "name": "n_exclude",
+                "type": "integer",
+                "description": "Sets excluded by screening or deduplication."
+              },
+              {
+                "name": "median_detected_fraction",
+                "type": "double",
+                "description": "Median fraction detected across sets."
+              },
+              {
+                "name": "median_detected_genes",
+                "type": "numeric",
+                "description": "Median detected feature count across sets."
+              },
+              {
+                "name": "min_set_size",
+                "type": "integer",
+                "description": "Minimum allowed detected feature count."
+              },
+              {
+                "name": "max_set_size",
+                "type": "double",
+                "description": "Maximum allowed detected count, NA if unbounded."
+              },
+              {
+                "name": "min_detected_fraction",
+                "type": "double",
+                "description": "Minimum allowed fraction of raw features detected."
+              },
+              {
+                "name": "deduplicate_sets",
+                "type": "logical",
+                "description": "Whether repeated detected memberships were filtered."
+              }
+            ]
           }
         ]
       },
@@ -1880,7 +2604,69 @@
         "outputs": [
           {
             "name": "pathways",
-            "description": "Pathway enrichment statistics for one namespace."
+            "description": "Pathway enrichment statistics for one namespace.",
+            "columns": [
+              {
+                "name": "feature_id",
+                "type": "character",
+                "description": "Pathway identifier used as the row key."
+              },
+              {
+                "name": "pathway",
+                "type": "character",
+                "description": "Registered pathway name."
+              },
+              {
+                "name": "namespace",
+                "type": "character",
+                "description": "Registry namespace for feature sets."
+              },
+              {
+                "name": "matrix_id",
+                "type": "character",
+                "description": "Matrix defining the feature universe."
+              },
+              {
+                "name": "set_size",
+                "type": "integer",
+                "description": "Pathway members in the tested universe."
+              },
+              {
+                "name": "query_size",
+                "type": "integer",
+                "description": "Query features in the tested universe."
+              },
+              {
+                "name": "universe_size",
+                "type": "integer",
+                "description": "Number of background features."
+              },
+              {
+                "name": "overlap",
+                "type": "integer",
+                "description": "Features shared by query and pathway."
+              },
+              {
+                "name": "enrichment_ratio",
+                "type": "double",
+                "description": "Pathway fraction in the query divided by its background fraction."
+              },
+              {
+                "name": "p_val",
+                "type": "double",
+                "description": "Upper-tail hypergeometric probability of at least this overlap."
+              },
+              {
+                "name": "overlap_genes",
+                "type": "character",
+                "description": "Comma-separated first 200 overlapping IDs. In an empty result this column follows p_val_adj."
+              },
+              {
+                "name": "p_val_adj",
+                "type": "double",
+                "description": "Probability adjusted across tested pathways with the selected method."
+              }
+            ]
           }
         ]
       },
@@ -2083,7 +2869,44 @@
           },
           {
             "name": "membership",
-            "description": "Matched/missing membership and raw/effective weights."
+            "description": "Matched/missing membership and raw/effective weights.",
+            "columns": [
+              {
+                "name": "set",
+                "type": "character",
+                "description": "Name of the fixed feature set."
+              },
+              {
+                "name": "feature",
+                "type": "character",
+                "description": "Requested feature identifier."
+              },
+              {
+                "name": "weight",
+                "type": "numeric",
+                "description": "Positive input weight, defaulting to one."
+              },
+              {
+                "name": "matched",
+                "type": "logical",
+                "description": "Whether the input universe contains this feature."
+              },
+              {
+                "name": "effective_weight",
+                "type": "double",
+                "description": "Weight normalized over matched features, zero for missing features."
+              },
+              {
+                "name": "denominator_scale",
+                "type": "double",
+                "description": "Largest matched weight in the set."
+              },
+              {
+                "name": "denominator_scaled",
+                "type": "double",
+                "description": "Sum of matched weights divided by the set scale."
+              }
+            ]
           }
         ]
       }
@@ -2284,11 +3107,65 @@
         "outputs": [
           {
             "name": "scores",
-            "description": "Fixed weighted mean scores."
+            "description": "Fixed weighted mean scores.",
+            "columns": [
+              {
+                "name": "set",
+                "type": "character",
+                "description": "Name of the fixed feature set."
+              },
+              {
+                "name": "observation",
+                "type": "character",
+                "description": "Observation identifier from the input table."
+              },
+              {
+                "name": "score",
+                "type": "double",
+                "description": "Weighted mean across matched set members."
+              }
+            ]
           },
           {
             "name": "membership",
-            "description": "Matched/missing membership and raw/effective weights."
+            "description": "Matched/missing membership and raw/effective weights.",
+            "columns": [
+              {
+                "name": "set",
+                "type": "character",
+                "description": "Name of the fixed feature set."
+              },
+              {
+                "name": "feature",
+                "type": "character",
+                "description": "Requested feature identifier."
+              },
+              {
+                "name": "weight",
+                "type": "numeric",
+                "description": "Positive input weight, defaulting to one."
+              },
+              {
+                "name": "matched",
+                "type": "logical",
+                "description": "Whether the input universe contains this feature."
+              },
+              {
+                "name": "effective_weight",
+                "type": "double",
+                "description": "Weight normalized over matched features, zero for missing features."
+              },
+              {
+                "name": "denominator_scale",
+                "type": "double",
+                "description": "Largest matched weight in the set."
+              },
+              {
+                "name": "denominator_scaled",
+                "type": "double",
+                "description": "Sum of matched weights divided by the set scale."
+              }
+            ]
           }
         ]
       }
