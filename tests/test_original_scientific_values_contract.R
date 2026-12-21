@@ -43,6 +43,16 @@ test_geneprogram_original_twelve_scientific_values_contract <- function() {
         expected[[key]]$value[changed] <- sprintf("%.17g", exact[changed])
       }
     }
+    # The frozen tables use the older physical storage declaration. Adapt
+    # only the format tag, retaining all original values and column types.
+    for (key in names(expected)) {
+      if (identical(expected[[key]]$kind, "obs_table")) {
+        stopifnot(identical(expected[[key]]$table_storage$format,
+                            "scworkbench.table.typed-json.v1"))
+        expected[[key]]$table_storage$format <-
+          scworkbench::wb_prim_obs_table(expected[[key]]$table)$table_storage$format
+      }
+    }
     stopifnot(identical(result$outputs,expected))
     if(name=='winner_cell_sets') stopifnot(identical(
       unclass(result$run$operation_pack_registry_requests[[1L]]$family),
