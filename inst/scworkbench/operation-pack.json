@@ -1983,7 +1983,8 @@
           "name": "weights",
           "kind": "obs_table",
           "participation": "reference",
-          "required": false
+          "required": false,
+          "column_parameters": ["set_col", "weight_feature_col", "weight_col"]
         }
       ],
       "outputs": [
@@ -2175,13 +2176,15 @@
         {
           "name": "contrasts",
           "kind": "obs_table",
-          "participation": "reference"
+          "participation": "reference",
+          "column_parameters": ["feature_col", "observation_col", "value_col"]
         },
         {
           "name": "weights",
           "kind": "obs_table",
           "participation": "reference",
-          "required": false
+          "required": false,
+          "column_parameters": ["set_col", "weight_feature_col", "weight_col"]
         }
       ],
       "outputs": [
