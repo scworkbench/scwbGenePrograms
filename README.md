@@ -122,3 +122,9 @@ The [operation index](inst/scworkbench/examples.tsv) links every operation
 to its installed example. With this pack active, use
 `wb$guide("scwbgeneprograms::addmodulescore")` in scwbClient to see the call template,
 argument guidance and installed script path.
+
+## Installed walkthroughs
+
+Use the qualified name with `wb$guide(operation, format = "list")$walkthrough` to locate the installed copy.
+
+- [`scwbgeneprograms::pathway_enrich`](inst/scworkbench/guides/pathway_enrich.md)
