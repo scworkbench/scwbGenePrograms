@@ -29,7 +29,10 @@ test_fixed_feature_mean_contract <- function(root) {
     e<-tryCatch(call(extra),error=identity);stopifnot(inherits(e,'error'),identical(before,inventory()))
     cat('EXPECTED_REJECTION:',conditionMessage(e),'\n')
   }
-  u<-call();w<-call(list(weights=weights))
+  u<-call()
+  p2<-wb_session_promote_current(b,u$session,outputs='scores');stopifnot(all(p2$promoted$status=='ok'))
+  invisible(wb_session_discard(u$session))
+  w<-call(list(weights=weights))
   family_matrix<-function(f)matrix(f$value,nrow=length(cells),dimnames=list(cells,unique(f$key)))
   stopifnot(max(abs(t(family_matrix(u$run$outputs$scores))-uniform))<1e-14,
     max(abs(t(family_matrix(w$run$outputs$scores))-weighted))<1e-14)
@@ -45,13 +48,14 @@ test_fixed_feature_mean_contract <- function(root) {
     g$score_mean[g$key=='B' & g$group_id=='right']==4.5)
   p<-wb_session_promote_current(b,qc$session,outputs=list(wb_ref_run(w$run$run_id,'scores'),
     wb_ref_run(qc$run$run_id,'group_summary')));stopifnot(all(p$promoted$status=='ok'))
-  p2<-wb_session_promote_current(b,u$session,outputs='scores');stopifnot(all(p2$promoted$status=='ok'))
+  invisible(wb_session_discard(qc$session))
   # A fresh session consumes the retained family through the original QC method.
   id<-p$promoted$artifact_id[p$promoted$output=='scores'][1]
   fresh<-wb_session_run_op(wb_session_new(),b,'scwbgeneprograms::cell_vector_family_qc',
     inputs=list(signal=wb_ref_artifact(id,'scores'),grouping=grouping,correlation_methods=c('pearson','spearman'),min_cells=1L))
   stopifnot(identical(fresh$run$outputs$group_summary$table,g))
   pp<-wb_session_promote_current(b,fresh$session,outputs='group_summary');stopifnot(all(pp$promoted$status=='ok'))
+  invisible(wb_session_discard(fresh$session))
   # Existing AddModuleScore dispatch/science remains the old implementation.
   legacy_features<-list(L=c('g1','g2'))
   legacy<-wb_session_run_op(wb_session_new(),b,'scwbgeneprograms::addmodulescore',
@@ -63,7 +67,7 @@ test_fixed_feature_mean_contract <- function(root) {
   cell_expected<-list(uniform=uniform,weighted=weighted,membership=evidence,
     source=x,producer=w$run$run_id,scores_id=id)
   saveRDS(cell_expected,file.path(root,'cell_expected.rds'))
-  for(s in list(u$session,qc$session,fresh$session,legacy$session))invisible(wb_session_discard(s))
+  invisible(wb_session_discard(legacy$session))
   stopifnot(isTRUE(wb_finalize_recipient_bundle(b)$ready));wb_close_bundle(b)
   dir.create(file.path(root,'cell_relocated'));stopifnot(all(file.copy(list.files(file.path(root,'cell_bundle'),all.files=TRUE,no..=TRUE,full.names=TRUE),file.path(root,'cell_relocated'),recursive=TRUE)))
   # Non-cell route in a separate bundle with no registered cells, matrix or graph.
@@ -80,7 +84,10 @@ test_fixed_feature_mean_contract <- function(root) {
     e<-tryCatch(tcall(change),error=identity);stopifnot(inherits(e,'error'))
     cat('EXPECTED_REJECTION:',conditionMessage(e),'\n')
   }
-  tu<-tcall();tw<-tcall(list(weights=weights))
+  tu<-tcall()
+  up<-wb_session_promote_current(b,tu$session,outputs='scores');stopifnot(all(up$promoted$status=='ok'))
+  invisible(wb_session_discard(tu$session))
+  tw<-tcall(list(weights=weights))
   check_table<-function(out,expected){
     stopifnot(identical(unique(out$observation),unique(d$observation)))
     for(i in seq_len(nrow(out)))stopifnot(abs(out$score[i]-expected[out$set[i],out$observation[i]])<1e-14)
@@ -89,7 +96,7 @@ test_fixed_feature_mean_contract <- function(root) {
   stopifnot(tw$run$inputs$effective_n==0L,length(wb_cells(b))==0L,
     identical(tw$run$outputs$membership$table,evidence))
   tp<-wb_session_promote_current(b,tw$session,outputs='scores');stopifnot(all(tp$promoted$status=='ok'))
-  up<-wb_session_promote_current(b,tu$session,outputs='scores');stopifnot(all(up$promoted$status=='ok'))
+  invisible(wb_session_discard(tw$session))
   tid<-tp$promoted$artifact_id[tp$promoted$output=='scores'][1]
   # Retained non-cell output is a lawful table input for another fixed projection:
   # programmes become features; observations stay observations; no cells invented.
@@ -101,7 +108,7 @@ test_fixed_feature_mean_contract <- function(root) {
   np<-wb_session_promote_current(b,nested$session,outputs='scores');stopifnot(all(np$promoted$status=='ok'))
   saveRDS(list(weighted=weighted,uniform=uniform,membership=evidence,scores_id=tid,
     producer=tw$run$run_id,observations=unique(d$observation)),file.path(root,'table_expected.rds'))
-  for(s in list(tu$session,tw$session,nested$session))invisible(wb_session_discard(s))
+  invisible(wb_session_discard(nested$session))
   stopifnot(length(wb_cells(b))==0L,isTRUE(wb_finalize_recipient_bundle(b)$ready));wb_close_bundle(b)
   dir.create(file.path(root,'table_relocated'));stopifnot(all(file.copy(list.files(file.path(root,'table_bundle'),all.files=TRUE,no..=TRUE,full.names=TRUE),file.path(root,'table_relocated'),recursive=TRUE)))
   cat('FIXED_MEAN_CELL_TABLE_HAND_ORACLES_AND_LIFECYCLES_PASS\n');TRUE

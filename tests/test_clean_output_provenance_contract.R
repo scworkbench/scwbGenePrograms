@@ -19,12 +19,7 @@ test_geneprogram_clean_output_provenance_contract <- function(root = NULL) {
   one<-emit();two<-emit();stopifnot(one$id!=two$id)
   smooth_args<-function(id)list(signal=wb_ref_artifact(id,'signal'),space='latent',k=1L,alpha=.5,query_chunk_size=2L,min_cells=1L)
   smooth<-function(args)wb_session_run_op(wb_session_new(),b,'scwbgeneprograms::cell_vector_family_graph_smooth',inputs=args)
-  s1<-smooth(smooth_args(one$id));s2<-smooth(smooth_args(two$id))
-  stopifnot(identical(lapply(s1$run$outputs,payload_hash),lapply(s2$run$outputs,payload_hash)),
-    identical(s1$run$outputs$smoothed_signal$value,c(1.5,1.5,2.5,3.5,4.5,3,3,1.5,1.5,.5)))
-  forbidden<-c('source_signal_artifact_id','source_score_artifact_id','source_winner_artifact_id','source_run_id','source_snapshot_id')
-  stopifnot(!any(forbidden%in%names(s1$run$outputs$smoothing_summary$meta)),
-    identical(s1$run$outputs$smoothing_summary$meta$source_space_id,'latent'))
+  s2<-smooth(smooth_args(two$id))
   wb_session_discard(s2$session)
   for(parameter in c('source_signal_artifact_id','source_run_id','source_snapshot_id')){
     bad<-smooth_args(one$id);bad[[parameter]]<-'wrong_actual_source'
@@ -32,6 +27,12 @@ test_geneprogram_clean_output_provenance_contract <- function(root = NULL) {
     cat('ANCESTRY_ASSERTION_NEGATIVE',parameter,if(inherits(error,'error'))conditionMessage(error) else 'UNEXPECTED_ACCEPTANCE','\n')
     stopifnot(inherits(error,'error'),grepl('ancestry parameter assertion',conditionMessage(error),ignore.case=TRUE))
   }
+  s1<-smooth(smooth_args(one$id))
+  stopifnot(identical(lapply(s1$run$outputs,payload_hash),lapply(s2$run$outputs,payload_hash)),
+    identical(s1$run$outputs$smoothed_signal$value,c(1.5,1.5,2.5,3.5,4.5,3,3,1.5,1.5,.5)))
+  forbidden<-c('source_signal_artifact_id','source_score_artifact_id','source_winner_artifact_id','source_run_id','source_snapshot_id')
+  stopifnot(!any(forbidden%in%names(s1$run$outputs$smoothing_summary$meta)),
+    identical(s1$run$outputs$smoothing_summary$meta$source_space_id,'latent'))
   w1<-wb_session_run_op(s1$session,b,'scwbgeneprograms::cell_vector_winners',inputs=list(signal=wb_ref_run(s1$run$run_id,'smoothed_signal'),min_winners=1L,min_cells=1L))
   w2<-wb_session_run_op(w1$session,b,'scwbgeneprograms::cell_vector_winners',inputs=list(signal=wb_ref_run(s1$run$run_id,'smoothed_signal'),min_winners=1L,min_cells=1L,
     source_score_artifact_id='caller_annotation_score',source_run_id='caller_annotation_run',source_snapshot_id='caller_annotation_snapshot'))
