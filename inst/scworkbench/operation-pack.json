@@ -91,6 +91,7 @@
         {
           "name": "matrix",
           "kind": "matrix",
+          "matrix_contract": {"layers": "any"},
           "participation": "selected",
           "read_mode": "indexed_multipass"
         }
@@ -124,7 +125,7 @@
           {
             "name": "matrix",
             "label": "matrix",
-            "help": "Feature-by-cell matrix identifier or compatible staged matrix reference."
+            "help": "Choose comparable feature values and a broad control pool for mean expression matching."
           }
         ],
         "parameters": [
@@ -290,6 +291,7 @@
         {
           "name": "matrix",
           "kind": "matrix",
+          "matrix_contract": {"layers": "any"},
           "participation": "selected",
           "read_mode": "ordered_cells",
           "reader_name": "matrix_chunks",
@@ -336,7 +338,7 @@
           {
             "name": "matrix",
             "label": "matrix",
-            "help": "Feature-by-cell matrix identifier or compatible staged matrix reference."
+            "help": "Choose numeric values whose within-cell ranks are meaningful for the signature features."
           }
         ],
         "parameters": [
@@ -2507,6 +2509,7 @@
         {
           "name": "feature_table",
           "kind": "feature_table",
+          "column_parameters": ["feature_col", "p_adj_col", "lfc_col"],
           "participation": "reference",
           "feature_associations": {
             "policy": "supplied",
@@ -2541,7 +2544,7 @@
           {
             "name": "feature_table",
             "label": "Input feature table (e.g. DE/marker results)",
-            "help": "Feature-level differential expression results containing identifiers, adjusted P values and fold changes."
+            "help": "Select a feature identifier column. Adjusted P values and effect sizes filter the query only when their selected columns are present."
           }
         ],
         "parameters": [
@@ -2760,6 +2763,7 @@
         {
           "name": "matrix",
           "kind": "matrix",
+          "matrix_contract": {"layers": "any"},
           "participation": "selected",
           "read_mode": "ordered_cells",
           "reader_name": "matrix_chunks",
@@ -2812,7 +2816,7 @@
           {
             "name": "matrix",
             "label": "matrix",
-            "help": "Feature-by-cell matrix identifier or compatible staged matrix reference."
+            "help": "Choose numeric values for averaging on their supplied scale. Signed values are preserved."
           },
           {
             "name": "weights",
