@@ -49,6 +49,7 @@ test_geneprogram_original_twelve_scientific_values_contract <- function() {
       if (identical(expected[[key]]$kind, "obs_table")) {
         stopifnot(identical(expected[[key]]$table_storage$format,
                             "scworkbench.table.typed-json.v1"))
+        expected[[key]]$table_storage$metadata_codec <- "r_v1"
         expected[[key]]$table_storage$format <-
           scworkbench::wb_prim_obs_table(expected[[key]]$table)$table_storage$format
       }
