@@ -1,15 +1,22 @@
 # scwbGenePrograms
 
+## Start with scwbClient
+
+Open an existing bundle and inspect a method. The example uses its own synthetic data.
+
+```r
+wb <- scwbClient::scwb_open(path, packs = "scwbGenePrograms")
+wb$guide("ucell")
+wb$example("ucell")
+wb$close()
+```
+
+## Pack reference
+
 `scwbGenePrograms` is an explicitly activated scworkbench current operation pack.
 The pack contains twelve methods: ten gene-program operations plus fixed
 feature means for cell and non-cell data.
-Installation is inert. Activate it explicitly:
 
-```r
-library(scworkbench)
-wb_operation_pack_load("scwbGenePrograms")
-wb_list_ops()
-```
 
 It contributes `scwbgeneprograms::addmodulescore`,
 `scwbgeneprograms::ucell`, `scwbgeneprograms::cell_vector_family_reduce`,
